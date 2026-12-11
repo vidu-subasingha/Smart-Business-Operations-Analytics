@@ -1,6 +1,10 @@
 # Smart Business Operations Analytics System
 
-An end-to-end retail operations analytics system integrating **Data Analytics**, **Machine Learning**, **Inventory Optimization**, **Operations Research**, and **Business Intelligence** using Python and Power BI. The platform processes retail transaction and stock records to evaluate business performance, forecast daily demand, recommend inventory replenishment policies, and optimize supplier-to-store shipment allocations.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://smart-business-operations-analytics-6ckcb4sbrjxbts5x8gfhcf.streamlit.app/)
+
+**Live Interactive Decision Support App:** [Launch Smart Business Operations Analytics System](https://smart-business-operations-analytics-6ckcb4sbrjxbts5x8gfhcf.streamlit.app/)
+
+An end-to-end retail operations analytics and decision support system integrating **Data Analytics**, **Machine Learning**, **Inventory Optimization**, **Operations Research**, **Business Intelligence**, and an interactive **Streamlit Web Application**. The platform processes retail transaction and stock records to evaluate commercial performance, forecast daily demand, simulate inventory replenishment policies, and optimize supplier-to-store shipment allocations.
 
 ## Executive Summary & Key Results
 
@@ -31,6 +35,7 @@ flowchart LR
     E -->|"13,654 Reorder Units"| F["Transportation Optimization"]
     C & D & E & F --> G[("Processed CSV Outputs")]
     G --> H["Power BI Dashboard<br/>4 Interactive Pages"]
+    G --> I["Streamlit Decision Support App<br/>6 Interactive Modules"]
 ```
 
 ---
@@ -39,15 +44,16 @@ flowchart LR
 
 * **Automate Data Preparation:** Clean, validate, and standardize raw retail sales and inventory logs while flagging data quality anomalies.
 * **Analyze Business Performance:** Quantify net revenue, gross profit, margins, weekly seasonality, and top-performing categories and stores.
-* **Forecast Retail Demand:** Benchmark machine learning regression models on time-series features to generate a 30-day aggregate demand forecast.
+* **Forecast Retail Demand:** Benchmark machine learning regression models on time-series features to generate a multi-day aggregate demand forecast.
 * **Optimize Inventory Policies:** Calculate Economic Order Quantity (EOQ), Safety Stock (SS), and Reorder Points (ROP) to guide replenishment decisions.
 * **Minimize Logistics Costs:** Formulate and solve a Linear Programming (LP) transportation model to allocate replenishment shipments at minimum cost.
-* **Deliver Executive Insights:** Present KPIs, forecasts, and optimization recommendations in an interactive Power BI dashboard.
+* **Deliver Interactive Decision Support:** Provide both a deployed 6-module Streamlit web simulator (`app.py`) and a 4-page Power BI executive dashboard (`.pbix`).
 
 ---
 
 ## 2. Key Features
 
+* **6-Module Interactive Streamlit Application (`app.py`):** Deployed online for live KPI filtering, ML model comparison, inventory parameter "what-if" simulation, LP route optimization, custom CSV validation/upload, and automated report exports.
 * **Modular Python Pipeline (`src/`):** Decoupled scripts for ETL, exploratory sales analysis, demand forecasting, inventory optimization, and LP transportation modeling.
 * **Chronological ML Benchmark:** Evaluates Linear Regression, Random Forest, and Gradient Boosting on a 30-day holdout split using leakage-free lag and rolling features.
 * **Product-Level Inventory Classification:** Classifies active SKUs into `Optimal`, `Understocked (Reorder Now)`, and `Overstocked` with exact order quantities.
@@ -68,11 +74,11 @@ flowchart LR
 
 | Category | Technologies |
 | :--- | :--- |
-| **Programming & Data Processing** | Python 3.13.9, Pandas, NumPy |
+| **Programming & Data Processing** | Python 3.13, Pandas, NumPy |
 | **Machine Learning** | Scikit-learn (Gradient Boosting, Random Forest, Linear Regression) |
 | **Operations Research** | PuLP, HiGHS (`highspy`) |
-| **Visualization & BI** | Matplotlib, Seaborn, Microsoft Power BI (DAX, Power Query) |
-| **Development & Version Control** | Visual Studio Code, Jupyter Notebook, Git, GitHub |
+| **Web App, Visualization & BI** | Streamlit, Plotly, Matplotlib, Seaborn, Microsoft Power BI (DAX, Power Query) |
+| **Development & Deployment** | Visual Studio Code, Jupyter Notebook, Git, GitHub, Streamlit Community Cloud |
 
 ---
 
@@ -137,12 +143,29 @@ $$\text{s.t.} \quad \sum_{j \in J}x_{ij} \leq S_i \;\; \forall i \in I, \qquad \
 
 ---
 
-## 6. Power BI Dashboard
+## 6. Interactive Applications & BI Dashboard
 
-<!-- Uncomment the line below once outputs/figures/dashboard_overview.png is saved -->
-<!-- ![Executive Dashboard Overview](outputs/figures/dashboard_overview.png) -->
+### 6.1 Streamlit Decision Support System (`app.py`)
 
-The interactive 4-page Power BI report (`Smart_Business_Operations_Dashboard.pbix`) reads from `data/processed/` and covers:
+Access the live deployed application at **[smart-business-operations-analytics.streamlit.app](https://smart-business-operations-analytics-6ckcb4sbrjxbts5x8gfhcf.streamlit.app/)**, or run it locally:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The web application organizes the end-to-end analytics pipeline into six interactive modules:
+
+1. **01 — Executive Dashboard:** Dynamic date, store, and category filters with interactive Plotly revenue, gross profit, sales type, and weekly seasonality charts.
+2. **02 — Demand Forecasting:** Configurable chronological holdout window and forecast horizon sliders with live model switching (`Gradient Boosting`, `Random Forest`, `Linear Regression`).
+3. **03 — Inventory Management:** Real-time "what-if" simulator for ordering cost ($S$), holding rate ($h$), lead time ($L$), and cycle service level ($Z$), plus searchable SKU replenishment schedules.
+4. **04 — Transportation Optimization:** Interactive PuLP + HiGHS Linear Programming solver with supplier capacity vs. allocation charts, shipment matrix heatmaps, and route filters.
+5. **05 — Data Management:** Dataset health diagnostics, schema validation, anomaly auditing, and custom CSV upload pipeline.
+6. **06 — Reports and Insights:** Automated cross-module strategic recommendations and one-click CSV, Markdown, and ZIP export bundles.
+
+### 6.2 Power BI Executive Dashboard (`Smart_Business_Operations_Dashboard.pbix`)
+
+The interactive 4-page Power BI report reads from `data/processed/` and covers:
 
 1. **Executive Overview:** Net revenue, gross profit, profit margin, units sold, return transaction rate, monthly trends, and store/category rankings.
 2. **Demand Forecasting:** Holdout model metrics, actual vs. predicted demand, and the 30-day demand forecast.
@@ -176,6 +199,7 @@ Smart-Business-Operations-Analytics/
 │   ├── demand_forecasting.py
 │   ├── inventory_optimization.py
 │   └── transportation_optimization.py
+├── app.py
 ├── Smart_Business_Operations_Dashboard.pbix
 ├── requirements.txt
 ├── .gitignore
@@ -187,6 +211,6 @@ Smart-Business-Operations-Analytics/
 ## 8. Author
 
 **Vidushi Subasinghe**  
-Bsc in Applied Data Science and Communication  
+Undergraduate Student in Applied Data Science and Communication  
 General Sir John Kotelawala Defence University  
 GitHub: [@vidu-subasingha](https://github.com/vidu-subasingha)
