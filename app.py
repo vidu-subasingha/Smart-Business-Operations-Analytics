@@ -37,32 +37,467 @@ from src.transportation_optimization import (
     solve_transportation_lp,
 )
 
+# ---------------------------------------------------------------------------
+# STAGE 1: MODERN ENTERPRISE COLOR & TYPOGRAPHY SYSTEM
+# ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Smart Business Operations Analytics System",
-    page_icon="📊",
+    page_title="Smart Business Operations",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Executive theme styling
+THEME = {
+    "navy": "#142B3B",          # Primary headings, primary chart series, active accents
+    "navy_hover": "#1D3C52",    # Button hover state
+    "teal": "#1D7370",          # Secondary analytics accent & highlights
+    "teal_soft": "#E7F2F1",     # Subtle teal pill/hover fill
+    "teal_mid": "#4E8E8C",      # Supporting chart tone
+    "slate_mid": "#8FA6B2",     # Neutral comparison bar tone
+    "bg": "#F4F7F8",            # Light cool-grey dashboard canvas
+    "card": "#FFFFFF",          # Crisp white card surface
+    "border": "#DCE4E8",        # Uniform 1px border
+    "text": "#263746",          # Primary body text
+    "muted": "#5C6F7E",         # Secondary labels & descriptions
+    "green": "#15803D",         # Positive results & online status
+    "green_bg": "#DCFCE7",      # Soft green badge surface
+    "red": "#B91C1C",           # Warnings, reorder alerts & negative variance
+    "red_bg": "#FEE2E2",        # Soft red badge surface
+}
+
 st.markdown(
-    """
+    f"""
     <style>
-        .block-container { padding-top: 1.5rem; padding-bottom: 2rem; }
-        div[data-testid="stMetric"] {
-            background-color: #f8faf9;
-            border: 1px solid #dce5e0;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        /* Base Canvas & Inter Typography */
+        html, body, [class*="css"], .stMarkdown, p, li, label, input, select, textarea {{
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+            color: {THEME["text"]};
+        }}
+
+        body, p, .stMarkdown p {{
+            font-size: 14.5px;
+            font-weight: 400;
+            line-height: 1.55;
+        }}
+
+        .stApp {{
+            background-color: {THEME["bg"]};
+        }}
+
+        .block-container {{
+            padding-top: 1.4rem;
+            padding-bottom: 2.5rem;
+            max-width: 1400px;
+        }}
+
+        /* Typography Hierarchy */
+        .app-main-title {{
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: {THEME["navy"]};
+            margin: 0;
+        }}
+
+        .section-eyebrow {{
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: {THEME["teal"]};
+            margin-bottom: 4px;
+        }}
+
+        .section-heading {{
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            color: {THEME["navy"]};
+            margin: 0;
+        }}
+
+        .section-subtext {{
+            font-size: 14px;
+            font-weight: 400;
+            color: {THEME["muted"]};
+            margin: 3px 0 0 0;
+        }}
+
+        h4 {{
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            color: {THEME["navy"]} !important;
+            margin-top: 0.4rem !important;
+            margin-bottom: 0.6rem !important;
+        }}
+
+        /* Stage 2: Application Header Card */
+        .enterprise-header {{
+            background-color: {THEME["card"]};
+            border: 1px solid {THEME["border"]};
             border-radius: 10px;
-            padding: 14px 18px;
-        }
-        div[data-testid="stMetricLabel"] { color: #334155 !important; }
-        div[data-testid="stMetricValue"] { color: #0f172a !important; }
+            padding: 20px 24px;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }}
+
+        .header-brand-group {{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }}
+
+        .header-subtitle {{
+            font-size: 14px;
+            color: {THEME["muted"]};
+            margin: 4px 0 0 0;
+        }}
+
+        .header-meta-group {{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }}
+
+        .status-pill-online {{
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: {THEME["green_bg"]};
+            color: {THEME["green"]};
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }}
+
+        .status-dot-green {{
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: {THEME["green"]};
+            display: inline-block;
+        }}
+
+        .source-pill {{
+            display: inline-flex;
+            align-items: center;
+            background-color: {THEME["bg"]};
+            border: 1px solid {THEME["border"]};
+            color: {THEME["text"]};
+            font-size: 12.5px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }}
+
+        /* Stage 3: Enterprise KPI Cards */
+        .kpi-card {{
+            background-color: {THEME["card"]};
+            border: 1px solid {THEME["border"]};
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 0.75rem;
+            min-height: 124px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }}
+
+        .kpi-label {{
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: {THEME["muted"]};
+            margin: 0;
+        }}
+
+        .kpi-value {{
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+            color: {THEME["navy"]};
+            margin: 6px 0;
+        }}
+
+        .kpi-footer {{
+            font-size: 13px;
+            font-weight: 500;
+            margin: 0;
+        }}
+
+        .kpi-tone-teal {{ color: {THEME["teal"]}; }}
+        .kpi-tone-green {{ color: {THEME["green"]}; }}
+        .kpi-tone-red {{ color: {THEME["red"]}; }}
+        .kpi-tone-muted {{ color: {THEME["muted"]}; }}
+
+        /* Uniform Card Geometry for Charts, Expanders & Tables */
+        div[data-testid="stPlotlyChart"],
+        div[data-testid="stExpander"],
+        div[data-testid="stDataFrame"] {{
+            background-color: {THEME["card"]};
+            border: 1px solid {THEME["border"]};
+            border-radius: 10px;
+        }}
+
+        div[data-testid="stPlotlyChart"] {{
+            padding: 12px 14px 6px 14px;
+            margin-bottom: 0.5rem;
+        }}
+
+        /* Stage 2: Compact & Organized Sidebar */
+        section[data-testid="stSidebar"] {{
+            background-color: {THEME["card"]};
+            border-right: 1px solid {THEME["border"]};
+        }}
+
+        .sidebar-brand-card {{
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 6px 4px 12px 4px;
+            border-bottom: 1px solid {THEME["border"]};
+            margin-bottom: 12px;
+        }}
+
+        .sidebar-brand-name {{
+            font-size: 15px;
+            font-weight: 700;
+            color: {THEME["navy"]};
+            line-height: 1.25;
+            margin: 0;
+        }}
+
+        .sidebar-brand-role {{
+            font-size: 12px;
+            font-weight: 400;
+            color: {THEME["muted"]};
+            margin: 2px 0 0 0;
+        }}
+
+        .sidebar-nav-heading {{
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: {THEME["muted"]};
+            margin: 4px 0 6px 4px;
+        }}
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            color: {THEME["text"]} !important;
+        }}
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 2px;
+        }}
+
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
+            background-color: {THEME["teal_soft"]};
+        }}
+
+        .sidebar-meta-card {{
+            background-color: {THEME["bg"]};
+            border: 1px solid {THEME["border"]};
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: {THEME["muted"]};
+        }}
+
+        /* Structured Insight & Download Cards */
+        .insight-card {{
+            background-color: {THEME["card"]};
+            border: 1px solid {THEME["border"]};
+            border-left: 3px solid {THEME["teal"]};
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 0.75rem;
+        }}
+        .insight-card-positive {{ border-left-color: {THEME["green"]}; }}
+        .insight-card-warning {{ border-left-color: {THEME["red"]}; }}
+
+        .insight-title {{
+            font-size: 14.5px;
+            font-weight: 600;
+            color: {THEME["navy"]};
+            margin: 0 0 6px 0;
+        }}
+
+        .insight-body {{
+            font-size: 13.5px;
+            color: {THEME["text"]};
+            line-height: 1.55;
+            margin: 0;
+        }}
+
+        /* Consistent Buttons */
+        .stButton > button[kind="primary"],
+        .stDownloadButton > button[kind="primary"] {{
+            background-color: {THEME["navy"]} !important;
+            border-color: {THEME["navy"]} !important;
+            color: #FFFFFF !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            border-radius: 8px !important;
+        }}
+
+        .stButton > button[kind="primary"]:hover,
+        .stDownloadButton > button[kind="primary"]:hover {{
+            background-color: {THEME["teal"]} !important;
+            border-color: {THEME["teal"]} !important;
+        }}
+
+        .stButton > button,
+        .stDownloadButton > button {{
+            border-radius: 8px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+        }}
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 768px) {{
+            .block-container {{
+                padding-left: 0.9rem;
+                padding-right: 0.9rem;
+                padding-top: 0.9rem;
+            }}
+            .app-main-title {{
+                font-size: 24px;
+            }}
+            .enterprise-header {{
+                padding: 16px 18px;
+            }}
+            .kpi-value {{
+                font-size: 24px;
+            }}
+            .kpi-card {{
+                min-height: 108px;
+                padding: 14px 16px;
+            }}
+        }}
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 
+# ---------------------------------------------------------------------------
+# REUSABLE UI COMPONENTS (BRAND MARK, SECTION HEADER, KPI CARD, PLOTLY STYLE)
+# ---------------------------------------------------------------------------
+def get_brand_mark_svg(size: int = 36) -> str:
+    """Return a minimal geometric SVG brand mark in Navy and Teal."""
+    return f"""
+    <svg width="{size}" height="{size}" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="8" fill="#142B3B"/>
+        <rect x="8" y="19" width="4.5" height="9" rx="1.5" fill="#8FA6B2"/>
+        <rect x="15.75" y="14" width="4.5" height="14" rx="1.5" fill="#1D7370"/>
+        <rect x="23.5" y="9" width="4.5" height="19" rx="1.5" fill="#FFFFFF"/>
+    </svg>
+    """
+
+
+def render_section_header(eyebrow: str, title: str, subtitle: str) -> None:
+    """Render a standardized enterprise section header."""
+    st.markdown(
+        f"""
+        <div style="margin: 0.15rem 0 1rem 0;">
+            <div class="section-eyebrow">{eyebrow}</div>
+            <h2 class="section-heading">{title}</h2>
+            <p class="section-subtext">{subtitle}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_kpi_card(label: str, value: str, subtext: str, tone: str = "teal") -> None:
+    """Render a consistent white KPI card with tabular numerals and semantic subtext."""
+    tone_class = f"kpi-tone-{tone}"
+    st.markdown(
+        f"""
+        <div class="kpi-card">
+            <p class="kpi-label">{label}</p>
+            <div class="kpi-value">{value}</div>
+            <p class="kpi-footer {tone_class}">{subtext}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def format_compact_currency(amount: float) -> str:
+    """Format large dollar figures cleanly (e.g., $11.22M) while preserving readability."""
+    abs_val = abs(amount)
+    if abs_val >= 1_000_000:
+        return f"${amount / 1_000_000:,.2f}M"
+    if abs_val >= 100_000:
+        return f"${amount:,.0f}"
+    return f"${amount:,.2f}"
+
+
+def style_plotly_fig(fig: go.Figure, height: int = 370, is_heatmap: bool = False) -> go.Figure:
+    """Apply consistent Inter typography, Navy/Teal styling, and clean gridlines to all charts."""
+    fig.update_layout(
+        font=dict(family="Inter, sans-serif", size=12.5, color=THEME["text"]),
+        title=dict(
+            font=dict(family="Inter, sans-serif", size=16, color=THEME["navy"]),
+            x=0.01,
+            xanchor="left",
+        ),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        height=height,
+        margin=dict(l=16, r=16, t=52, b=18),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1.0,
+            font=dict(size=12, color=THEME["muted"]),
+        ),
+        hoverlabel=dict(
+            bgcolor=THEME["card"],
+            bordercolor=THEME["border"],
+            font=dict(family="Inter, sans-serif", size=12.5, color=THEME["text"]),
+        ),
+    )
+    if not is_heatmap:
+        fig.update_xaxes(
+            showgrid=False,
+            linecolor=THEME["border"],
+            tickfont=dict(color=THEME["muted"], size=11.5),
+            title_font=dict(color=THEME["muted"], size=12),
+        )
+        fig.update_yaxes(
+            showgrid=True,
+            gridcolor="#E9EFF2",
+            zeroline=False,
+            tickfont=dict(color=THEME["muted"], size=11.5),
+            title_font=dict(color=THEME["muted"], size=12),
+        )
+    return fig
+
+
+# ---------------------------------------------------------------------------
+# CACHED DATA & MODEL PIPELINE HELPERS
+# ---------------------------------------------------------------------------
 @st.cache_data
 def get_base_datasets() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Load and cache cleaned datasets from data/processed/."""
@@ -228,7 +663,6 @@ def validate_and_process_uploaded_data(
             f"Inventory CSV is missing required columns: {', '.join(missing_inv_cols)}"
         )
 
-    # --- 1. Clean Sales Dataset ---
     sales = raw_sales.copy()
     if "Reason of Return" in sales.columns:
         sales = sales.drop(columns=["Reason of Return"])
@@ -272,7 +706,6 @@ def validate_and_process_uploaded_data(
 
     latest_sales_date = sales_net_clean["Transaction Date"].max()
 
-    # --- 2. Clean Inventory Dataset ---
     inv = raw_inv.copy()
     raw_inv_count = len(inv)
 
@@ -337,41 +770,79 @@ def validate_and_process_uploaded_data(
     return sales_net_clean, returns_clean, inv_clean, audit_df
 
 
-# Sidebar navigation
-st.sidebar.title("Operations Analytics")
-st.sidebar.caption("Decision Support System")
+# ---------------------------------------------------------------------------
+# STAGE 2: SIDEBAR & APPLICATION HEADER
+# ---------------------------------------------------------------------------
+st.sidebar.markdown(
+    f"""
+    <div class="sidebar-brand-card">
+        {get_brand_mark_svg(34)}
+        <div>
+            <p class="sidebar-brand-name">Smart Operations</p>
+            <p class="sidebar-brand-role">Enterprise Analytics Suite</p>
+        </div>
+    </div>
+    <div class="sidebar-nav-heading">Analytics Modules</div>
+    """,
+    unsafe_allow_html=True,
+)
 
 PAGES = [
-    "01 — Executive Dashboard",
-    "02 — Demand Forecasting",
-    "03 — Inventory Management",
-    "04 — Transportation Optimization",
-    "05 — Data Management",
-    "06 — Reports and Insights",
+    "Executive Dashboard",
+    "Demand Forecasting",
+    "Inventory Management",
+    "Transportation",
+    "Data Management",
+    "Reports & Insights",
 ]
 
-selected_page = st.sidebar.radio("Navigation", PAGES)
+selected_page = st.sidebar.radio("Analytics Modules", PAGES, label_visibility="collapsed")
 
 st.sidebar.divider()
-if "custom_datasets" in st.session_state:
-    st.sidebar.success("Active Source: **Custom Uploaded CSVs**")
-else:
-    st.sidebar.info("Active Source: **Default Retail Dataset**")
-
-st.sidebar.caption("Stack: Python • Scikit-learn • PuLP/HiGHS • Plotly • Streamlit")
-
-# Main header
-st.title("Smart Business Operations Analytics System")
-st.caption(
-    "End-to-End Retail Analytics, Machine Learning Forecasting, Inventory Policy & LP Transportation Optimization"
+active_source_label = (
+    "Custom CSV Dataset" if "custom_datasets" in st.session_state else "Retail Benchmark Dataset"
 )
-st.divider()
+st.sidebar.markdown(
+    f"""
+    <div class="sidebar-meta-card">
+        <div><strong style="color:{THEME['navy']};">Data Source:</strong> {active_source_label}</div>
+        <div><strong style="color:{THEME['navy']};">ML Engine:</strong> Scikit-learn</div>
+        <div><strong style="color:{THEME['navy']};">OR Solver:</strong> PuLP / HiGHS</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    f"""
+    <div class="enterprise-header">
+        <div class="header-brand-group">
+            {get_brand_mark_svg(40)}
+            <div>
+                <h1 class="app-main-title">Smart Business Operations</h1>
+                <p class="header-subtitle">
+                    Retail Commercial Intelligence, Machine Learning Forecasting &amp; Supply Chain Optimization
+                </p>
+            </div>
+        </div>
+        <div class="header-meta-group">
+            <span class="source-pill">{active_source_label}</span>
+            <span class="status-pill-online"><span class="status-dot-green"></span>System online</span>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ---------------------------------------------------------------------------
 # MODULE 01: EXECUTIVE DASHBOARD
 # ---------------------------------------------------------------------------
-if selected_page == "01 — Executive Dashboard":
-    st.subheader("01 — Executive Dashboard")
+if selected_page == "Executive Dashboard":
+    render_section_header(
+        "Business Performance Overview",
+        "Executive Dashboard",
+        "Net revenue, gross profit margin, product category performance, and store-level sales trends.",
+    )
 
     sales_net, returns, inv = get_active_datasets()
 
@@ -392,7 +863,7 @@ if selected_page == "01 — Executive Dashboard":
         with f_col2:
             all_stores = sorted(sales_net["Store"].dropna().unique().tolist())
             selected_stores = st.multiselect(
-                "Stores (leave empty for all)",
+                "Stores (all included by default)",
                 options=all_stores,
                 default=[],
             )
@@ -400,7 +871,7 @@ if selected_page == "01 — Executive Dashboard":
         with f_col3:
             all_categories = sorted(sales_net["Product Category"].dropna().unique().tolist())
             selected_categories = st.multiselect(
-                "Product Categories (leave empty for all)",
+                "Product Categories (all included by default)",
                 options=all_categories,
                 default=[],
             )
@@ -447,18 +918,39 @@ if selected_page == "01 — Executive Dashboard":
 
     kpis = compute_executive_kpis(sales_filtered, returns_filtered, inv_filtered)
 
-    k1, k2, k3 = st.columns(3)
-    k1.metric("Total Net Revenue", f"${kpis['total_net_revenue']:,.2f}")
-    k2.metric("Total Gross Profit", f"${kpis['total_gross_profit']:,.2f}")
-    k3.metric("Overall Profit Margin", f"{kpis['profit_margin_pct']:.2f}%")
+    # Primary 4 KPI Cards (matching executive layout) + Active Stock Value
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        render_kpi_card(
+            "Net Revenue",
+            format_compact_currency(kpis["total_net_revenue"]),
+            f"Exact: ${kpis['total_net_revenue']:,.2f}",
+            tone="teal",
+        )
+    with k2:
+        render_kpi_card(
+            "Gross Profit",
+            format_compact_currency(kpis["total_gross_profit"]),
+            f"↗ {kpis['profit_margin_pct']:.2f}% profit margin",
+            tone="green",
+        )
+    with k3:
+        render_kpi_card(
+            "Units Sold",
+            f"{kpis['total_units_sold']:,.0f}",
+            f"Active stock: {format_compact_currency(kpis['active_stock_value'])}",
+            tone="teal",
+        )
+    with k4:
+        return_tone = "red" if kpis["return_rate_pct"] > 8.0 else "muted"
+        render_kpi_card(
+            "Return Rate",
+            f"{kpis['return_rate_pct']:.2f}%",
+            f"{len(returns_filtered):,} return transactions",
+            tone=return_tone,
+        )
 
-    k4, k5, k6 = st.columns(3)
-    k4.metric("Total Units Sold", f"{kpis['total_units_sold']:,.0f}")
-    k5.metric("Return Transaction Rate", f"{kpis['return_rate_pct']:.2f}%")
-    k6.metric("Active Stock Value", f"${kpis['active_stock_value']:,.2f}")
-
-    st.markdown("---")
-
+    # Monthly Revenue & Gross Profit Trend
     monthly_df = get_monthly_trend(sales_filtered)
     fig_monthly = go.Figure()
     fig_monthly.add_trace(
@@ -467,9 +959,9 @@ if selected_page == "01 — Executive Dashboard":
             y=monthly_df["Sales Amount"],
             mode="lines+markers",
             name="Net Revenue",
-            line=dict(color="#1E4D3B", width=3),
+            line=dict(color=THEME["navy"], width=2.8, shape="spline"),
             fill="tozeroy",
-            fillcolor="rgba(30, 77, 59, 0.12)",
+            fillcolor="rgba(20, 43, 59, 0.08)",
         )
     )
     fig_monthly.add_trace(
@@ -478,21 +970,20 @@ if selected_page == "01 — Executive Dashboard":
             y=monthly_df["Gross Profit"],
             mode="lines+markers",
             name="Gross Profit",
-            line=dict(color="#2a9d8f", width=3),
+            line=dict(color=THEME["teal"], width=2.8, shape="spline"),
             fill="tozeroy",
-            fillcolor="rgba(42, 157, 143, 0.12)",
+            fillcolor="rgba(29, 115, 112, 0.10)",
         )
     )
     fig_monthly.update_layout(
-        title="Monthly Net Revenue vs. Gross Profit Trend",
+        title="Revenue Performance — Monthly Trend",
         xaxis_title="Month",
         yaxis_title="Amount ($)",
         hovermode="x unified",
-        height=380,
-        margin=dict(l=20, r=20, t=50, b=20),
     )
-    st.plotly_chart(fig_monthly, use_container_width=True)
+    st.plotly_chart(style_plotly_fig(fig_monthly, height=370), use_container_width=True)
 
+    # Category & Sales Type Row
     c_left, c_right = st.columns([1.3, 1])
 
     with c_left:
@@ -509,11 +1000,10 @@ if selected_page == "01 — Executive Dashboard":
             y="Product Category",
             orientation="h",
             title="Top 10 Product Categories by Net Revenue",
-            color_discrete_sequence=["#1E4D3B"],
+            color_discrete_sequence=[THEME["navy"]],
             labels={"Sales Amount": "Net Revenue ($)", "Product Category": ""},
         )
-        fig_cats.update_layout(height=380, margin=dict(l=10, r=20, t=50, b=20))
-        st.plotly_chart(fig_cats, use_container_width=True)
+        st.plotly_chart(style_plotly_fig(fig_cats, height=380), use_container_width=True)
 
     with c_right:
         sales_type_df = (
@@ -526,14 +1016,23 @@ if selected_page == "01 — Executive Dashboard":
             sales_type_df,
             names="Sales Type",
             values="Sales Amount",
-            hole=0.52,
+            hole=0.58,
             title="Revenue Share by Sales Type",
-            color_discrete_sequence=["#1E4D3B", "#2a9d8f", "#52b788", "#95d5b2", "#e07a5f"],
+            color_discrete_sequence=[
+                THEME["navy"],
+                THEME["teal"],
+                THEME["teal_mid"],
+                THEME["slate_mid"],
+                "#CBD5E1",
+            ],
         )
         fig_type.update_traces(textposition="inside", textinfo="percent+label")
-        fig_type.update_layout(height=380, margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_type, use_container_width=True)
+        st.plotly_chart(
+            style_plotly_fig(fig_type, height=380, is_heatmap=True),
+            use_container_width=True,
+        )
 
+    # Store & Day-of-Week Row
     s_left, s_right = st.columns(2)
 
     with s_left:
@@ -550,11 +1049,10 @@ if selected_page == "01 — Executive Dashboard":
             y="Store",
             orientation="h",
             title="Top 10 Performing Stores by Net Revenue",
-            color_discrete_sequence=["#2a9d8f"],
+            color_discrete_sequence=[THEME["teal"]],
             labels={"Sales Amount": "Net Revenue ($)", "Store": ""},
         )
-        fig_stores.update_layout(height=380, margin=dict(l=10, r=20, t=50, b=20))
-        st.plotly_chart(fig_stores, use_container_width=True)
+        st.plotly_chart(style_plotly_fig(fig_stores, height=380), use_container_width=True)
 
     with s_right:
         dow_df = get_day_of_week_sales(sales_filtered).reset_index()
@@ -563,13 +1061,12 @@ if selected_page == "01 — Executive Dashboard":
             x="Day_of_Week",
             y="Qty Sold",
             title="Units Sold by Day of the Week",
-            color_discrete_sequence=["#1E4D3B"],
+            color_discrete_sequence=[THEME["navy"]],
             labels={"Day_of_Week": "Day of Week", "Qty Sold": "Units Sold"},
         )
-        fig_dow.update_layout(height=380, margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_dow, use_container_width=True)
+        st.plotly_chart(style_plotly_fig(fig_dow, height=380), use_container_width=True)
 
-    with st.expander("View Store Performance Breakdown Table", expanded=False):
+    with st.expander("Store Performance Breakdown Table", expanded=False):
         store_summary = (
             sales_filtered.groupby("Store")
             .agg(
@@ -601,10 +1098,11 @@ if selected_page == "01 — Executive Dashboard":
 # ---------------------------------------------------------------------------
 # MODULE 02: DEMAND FORECASTING
 # ---------------------------------------------------------------------------
-elif selected_page == "02 — Demand Forecasting":
-    st.subheader("02 — Demand Forecasting")
-    st.caption(
-        "Aggregate daily retail demand benchmarking (Gradient Boosting, Random Forest, Linear Regression) and multi-day recursive forecasting."
+elif selected_page == "Demand Forecasting":
+    render_section_header(
+        "Predictive Analytics",
+        "Demand Forecasting",
+        "Chronological machine learning model benchmarking and multi-day recursive retail demand projection.",
     )
 
     with st.expander("Forecasting Configuration", expanded=True):
@@ -635,7 +1133,7 @@ elif selected_page == "02 — Demand Forecasting":
     override_model = None if model_choice == "Auto (Best by RMSE)" else model_choice
     use_custom = "custom_datasets" in st.session_state
 
-    with st.spinner("Training models and generating forecast..."):
+    with st.spinner("Training regression models and generating forecast..."):
         daily_df, results_df, test_df, future_df, best_model_name, active_model = (
             run_cached_forecasting(test_days, horizon_days, override_model, use_custom)
         )
@@ -649,18 +1147,36 @@ elif selected_page == "02 — Demand Forecasting":
     avg_daily_forecast = float(future_df["Forecasted_Qty"].mean())
 
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Active Forecast Model", active_model)
-    m2.metric("Holdout RMSE", f"{active_metrics['RMSE']:.2f}")
-    m3.metric("Holdout MAPE", f"{active_metrics['MAPE (%)']:.2f}%")
-    m4.metric(
-        f"{horizon_days}-Day Forecast Volume",
-        f"{total_forecast_units:,.0f} units",
-        delta=f"{avg_daily_forecast:,.1f} units/day",
-    )
+    with m1:
+        render_kpi_card(
+            "Selected Model",
+            active_model,
+            f"Best by RMSE: {best_model_name}",
+            tone="teal",
+        )
+    with m2:
+        render_kpi_card(
+            "Holdout RMSE",
+            f"{active_metrics['RMSE']:.2f}",
+            f"MAE: {active_metrics['MAE']:.2f} units",
+            tone="muted",
+        )
+    with m3:
+        render_kpi_card(
+            "Holdout MAPE",
+            f"{active_metrics['MAPE (%)']:.2f}%",
+            f"{test_days}-day validation split",
+            tone="green" if active_metrics["MAPE (%)"] < 22.0 else "red",
+        )
+    with m4:
+        render_kpi_card(
+            f"{horizon_days}-Day Forecast",
+            f"{total_forecast_units:,.0f}",
+            f"↗ {avg_daily_forecast:,.1f} units / day avg",
+            tone="teal",
+        )
 
-    st.markdown("---")
-
-    st.markdown("#### Model Benchmark Comparison (Chronological Holdout)")
+    st.markdown("#### Model Benchmark Comparison")
     st.dataframe(
         results_df.style.format({"MAE": "{:.2f}", "RMSE": "{:.2f}", "MAPE (%)": "{:.2f}%"}),
         use_container_width=True,
@@ -674,7 +1190,7 @@ elif selected_page == "02 — Demand Forecasting":
             y=test_df[TARGET],
             mode="lines+markers",
             name="Actual Daily Demand",
-            line=dict(color="#1E4D3B", width=2.5),
+            line=dict(color=THEME["navy"], width=2.5),
         )
     )
     fig_val.add_trace(
@@ -683,18 +1199,16 @@ elif selected_page == "02 — Demand Forecasting":
             y=test_df["Predicted_Qty"],
             mode="lines+markers",
             name=f"Predicted ({active_model})",
-            line=dict(color="#e07a5f", width=2.5, dash="dash"),
+            line=dict(color=THEME["teal"], width=2.5, dash="dash"),
         )
     )
     fig_val.update_layout(
-        title=f"{test_days}-Day Holdout Validation: Actual vs. Predicted Demand ({active_model})",
+        title=f"{test_days}-Day Holdout Validation — Actual vs. Predicted Demand",
         xaxis_title="Date",
         yaxis_title="Units Sold",
         hovermode="x unified",
-        height=380,
-        margin=dict(l=20, r=20, t=50, b=20),
     )
-    st.plotly_chart(fig_val, use_container_width=True)
+    st.plotly_chart(style_plotly_fig(fig_val, height=370), use_container_width=True)
 
     recent_history = daily_df.tail(60)
     fig_future = go.Figure()
@@ -703,8 +1217,8 @@ elif selected_page == "02 — Demand Forecasting":
             x=recent_history["Transaction Date"],
             y=recent_history[TARGET],
             mode="lines",
-            name="Historical Daily Demand (Last 60 Recorded Days)",
-            line=dict(color="#64748b", width=2),
+            name="Historical Demand (Last 60 Recorded Days)",
+            line=dict(color=THEME["slate_mid"], width=2.2),
         )
     )
     fig_future.add_trace(
@@ -713,9 +1227,9 @@ elif selected_page == "02 — Demand Forecasting":
             y=future_df["Forecasted_Qty"],
             mode="lines+markers",
             name=f"{horizon_days}-Day Recursive Forecast ({active_model})",
-            line=dict(color="#2a9d8f", width=3),
+            line=dict(color=THEME["teal"], width=2.8),
             fill="tozeroy",
-            fillcolor="rgba(42, 157, 143, 0.14)",
+            fillcolor="rgba(29, 115, 112, 0.12)",
         )
     )
     fig_future.update_layout(
@@ -723,10 +1237,8 @@ elif selected_page == "02 — Demand Forecasting":
         xaxis_title="Date",
         yaxis_title="Forecasted Units",
         hovermode="x unified",
-        height=380,
-        margin=dict(l=20, r=20, t=50, b=20),
     )
-    st.plotly_chart(fig_future, use_container_width=True)
+    st.plotly_chart(style_plotly_fig(fig_future, height=370), use_container_width=True)
 
     with st.expander(f"View {horizon_days}-Day Forecast Schedule Table", expanded=False):
         schedule_df = future_df.copy()
@@ -744,13 +1256,14 @@ elif selected_page == "02 — Demand Forecasting":
 # ---------------------------------------------------------------------------
 # MODULE 03: INVENTORY MANAGEMENT
 # ---------------------------------------------------------------------------
-elif selected_page == "03 — Inventory Management":
-    st.subheader("03 — Inventory Management")
-    st.caption(
-        "Product-level Economic Order Quantity (EOQ), Safety Stock (SS), Reorder Point (ROP), and SKU replenishment simulator."
+elif selected_page == "Inventory Management":
+    render_section_header(
+        "Operations Management",
+        "Inventory Management",
+        "Product-level Economic Order Quantity (EOQ), Safety Stock (SS), Reorder Point (ROP), and replenishment simulator.",
     )
 
-    with st.expander("Inventory Policy Parameters (What-If Simulation)", expanded=True):
+    with st.expander("Inventory Policy Parameters", expanded=True):
         p1, p2, p3, p4 = st.columns(4)
 
         with p1:
@@ -808,18 +1321,41 @@ elif selected_page == "03 — Inventory Management":
 
     total_skus = len(inv_opt)
     understocked_skus = int((inv_opt["Stock_Status"] == "Understocked (Reorder Now)").sum())
+    optimal_skus = int((inv_opt["Stock_Status"] == "Optimal").sum())
     total_reorder_units = float(inv_opt["Recommended_Order_Qty"].sum())
     est_holding_cost = float(
         (((inv_opt["EOQ"] / 2) + inv_opt["Safety_Stock"]) * inv_opt["Holding_Cost_Unit"]).sum()
     )
 
     i1, i2, i3, i4 = st.columns(4)
-    i1.metric("Active SKUs Analyzed", f"{total_skus:,}")
-    i2.metric("Understocked (Reorder Now)", f"{understocked_skus:,} SKUs")
-    i3.metric("Recommended Replenishment", f"{total_reorder_units:,.0f} units")
-    i4.metric("Est. Annual Holding Cost", f"${est_holding_cost:,.2f}")
-
-    st.markdown("---")
+    with i1:
+        render_kpi_card(
+            "Active Products",
+            f"{total_skus:,}",
+            f"{optimal_skus:,} SKUs at optimal level",
+            tone="green",
+        )
+    with i2:
+        render_kpi_card(
+            "Reorder Alerts",
+            f"{understocked_skus:,}",
+            "SKUs below Reorder Point",
+            tone="red" if understocked_skus > 0 else "green",
+        )
+    with i3:
+        render_kpi_card(
+            "Replenishment Volume",
+            f"{total_reorder_units:,.0f}",
+            "Recommended EOQ order units",
+            tone="teal",
+        )
+    with i4:
+        render_kpi_card(
+            "Est. Holding Cost",
+            format_compact_currency(est_holding_cost),
+            f"Exact: ${est_holding_cost:,.2f} / yr",
+            tone="muted",
+        )
 
     ic_left, ic_right = st.columns([1, 1.3])
 
@@ -830,18 +1366,20 @@ elif selected_page == "03 — Inventory Management":
             status_counts,
             names="Stock_Status",
             values="Products",
-            hole=0.52,
-            title="Inventory Stock Status Distribution (SKUs)",
+            hole=0.58,
+            title="Inventory Stock Status Distribution",
             color="Stock_Status",
             color_discrete_map={
-                "Optimal": "#1E4D3B",
-                "Understocked (Reorder Now)": "#e07a5f",
-                "Overstocked": "#2a9d8f",
+                "Optimal": THEME["navy"],
+                "Understocked (Reorder Now)": THEME["red"],
+                "Overstocked": THEME["teal"],
             },
         )
         fig_status.update_traces(textposition="inside", textinfo="value+percent")
-        fig_status.update_layout(height=380, margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_status, use_container_width=True)
+        st.plotly_chart(
+            style_plotly_fig(fig_status, height=380, is_heatmap=True),
+            use_container_width=True,
+        )
 
     with ic_right:
         reorder_by_cat = (
@@ -856,12 +1394,11 @@ elif selected_page == "03 — Inventory Management":
             x="Recommended_Order_Qty",
             y="Product_Category",
             orientation="h",
-            title="Top 10 Product Categories by Recommended Reorder Units",
-            color_discrete_sequence=["#e07a5f"],
+            title="Top 10 Categories by Recommended Reorder Units",
+            color_discrete_sequence=[THEME["teal"]],
             labels={"Recommended_Order_Qty": "Recommended Order Units", "Product_Category": ""},
         )
-        fig_reorder_cat.update_layout(height=380, margin=dict(l=10, r=20, t=50, b=20))
-        st.plotly_chart(fig_reorder_cat, use_container_width=True)
+        st.plotly_chart(style_plotly_fig(fig_reorder_cat, height=380), use_container_width=True)
 
     cat_policy = (
         inv_opt.groupby("Product_Category")[["EOQ", "Safety_Stock"]]
@@ -877,7 +1414,7 @@ elif selected_page == "03 — Inventory Management":
             x=cat_policy["EOQ"],
             name="Total EOQ",
             orientation="h",
-            marker_color="#1E4D3B",
+            marker_color=THEME["navy"],
         )
     )
     fig_eoq_ss.add_trace(
@@ -886,7 +1423,7 @@ elif selected_page == "03 — Inventory Management":
             x=cat_policy["Safety_Stock"],
             name="Total Safety Stock",
             orientation="h",
-            marker_color="#2a9d8f",
+            marker_color=THEME["teal"],
         )
     )
     fig_eoq_ss.update_layout(
@@ -894,12 +1431,10 @@ elif selected_page == "03 — Inventory Management":
         title="Economic Order Quantity (EOQ) vs. Safety Stock by Top 10 Categories",
         xaxis_title="Units",
         yaxis_title="",
-        height=400,
-        margin=dict(l=20, r=20, t=50, b=20),
     )
-    st.plotly_chart(fig_eoq_ss, use_container_width=True)
+    st.plotly_chart(style_plotly_fig(fig_eoq_ss, height=400), use_container_width=True)
 
-    st.markdown("#### SKU-Level Inventory Replenishment Schedule")
+    st.markdown("#### SKU-Level Inventory Optimization Schedule")
     tf1, tf2 = st.columns([1.3, 1.7])
     with tf1:
         status_filter = st.multiselect(
@@ -960,12 +1495,13 @@ elif selected_page == "03 — Inventory Management":
     )
 
 # ---------------------------------------------------------------------------
-# MODULE 04: TRANSPORTATION OPTIMIZATION
+# MODULE 04: TRANSPORTATION
 # ---------------------------------------------------------------------------
-elif selected_page == "04 — Transportation Optimization":
-    st.subheader("04 — Transportation Optimization")
-    st.caption(
-        "Linear Programming (PuLP + HiGHS) minimum-cost supplier-to-store shipment allocation model."
+elif selected_page == "Transportation":
+    render_section_header(
+        "Operations Research",
+        "Transportation Optimization",
+        "Linear Programming (PuLP + HiGHS) minimum-cost supplier-to-store shipment allocation model.",
     )
 
     sales_net, _, _ = get_active_datasets()
@@ -977,7 +1513,7 @@ elif selected_page == "04 — Transportation Optimization":
         inv_opt_active = compute_inventory_policy(get_inventory_base(use_custom))
         st.session_state["inv_opt_df"] = inv_opt_active
 
-    with st.expander("Linear Programming Model Parameters", expanded=True):
+    with st.expander("Linear Programming Solver Parameters", expanded=True):
         tc1, tc2, tc3, tc4 = st.columns(4)
 
         with tc1:
@@ -1023,51 +1559,56 @@ elif selected_page == "04 — Transportation Optimization":
     total_reorder_units = int(inv_opt_active["Recommended_Order_Qty"].sum())
     if total_reorder_units <= 0:
         st.warning(
-            "Current inventory policy requires 0 replenishment units. Adjust inventory parameters in Module 03 to generate restock demand."
+            "Current inventory policy requires 0 replenishment units. Adjust inventory parameters in Inventory Management to generate restock demand."
         )
         st.stop()
 
-    store_demand, supplier_capacity, cost_matrix = build_transport_inputs_from_dfs(
-        sales_net=sales_net,
-        inv_opt=inv_opt_active,
-        top_n_suppliers=top_n_suppliers,
-        supply_buffer=1.0 + (supply_buffer_pct / 100.0),
-        min_unit_cost=min_unit_cost,
-        max_unit_cost=max_unit_cost,
-        seed=RANDOM_SEED,
-    )
-
-    transport_df, summary = solve_transportation_lp(
-        store_demand, supplier_capacity, cost_matrix
-    )
+    with st.spinner("Solving minimum-cost transportation linear program..."):
+        store_demand, supplier_capacity, cost_matrix = build_transport_inputs_from_dfs(
+            sales_net=sales_net,
+            inv_opt=inv_opt_active,
+            top_n_suppliers=top_n_suppliers,
+            supply_buffer=1.0 + (supply_buffer_pct / 100.0),
+            min_unit_cost=min_unit_cost,
+            max_unit_cost=max_unit_cost,
+            seed=RANDOM_SEED,
+        )
+        transport_df, summary = solve_transportation_lp(
+            store_demand, supplier_capacity, cost_matrix
+        )
 
     st.session_state["transport_df"] = transport_df
     st.session_state["transport_summary"] = summary
 
     t1, t2, t3, t4 = st.columns(4)
-    t1.metric(
-        "Optimal Shipping Cost",
-        f"${summary['optimal_cost']:,.2f}",
-        delta=f"-${summary['savings']:,.2f} vs. baseline",
-        delta_color="normal",
-    )
-    t2.metric(
-        "Estimated Cost Savings",
-        f"${summary['savings']:,.2f}",
-        delta=f"{summary['savings_pct']:.1f}% reduction",
-    )
-    t3.metric(
-        "Total Units Shipped",
-        f"{summary['total_demand_units']:,.0f} units",
-        delta=f"Capacity: {summary['total_supply_capacity']:,.0f}",
-    )
-    t4.metric(
-        "Active LP Routes",
-        f"{summary['active_routes']} routes",
-        delta=f"Solver: {summary['solver_status']}",
-    )
-
-    st.markdown("---")
+    with t1:
+        render_kpi_card(
+            "Optimal Shipping Cost",
+            f"${summary['optimal_cost']:,.2f}",
+            f"Baseline: ${summary['baseline_cost']:,.2f}",
+            tone="teal",
+        )
+    with t2:
+        render_kpi_card(
+            "Estimated Savings",
+            f"${summary['savings']:,.2f}",
+            f"↗ {summary['savings_pct']:.1f}% cost reduction",
+            tone="green",
+        )
+    with t3:
+        render_kpi_card(
+            "Units Shipped",
+            f"{summary['total_demand_units']:,.0f}",
+            f"Supply capacity: {summary['total_supply_capacity']:,.0f}",
+            tone="teal",
+        )
+    with t4:
+        render_kpi_card(
+            "Active Routes",
+            f"{summary['active_routes']}",
+            f"Solver status: {summary['solver_status']}",
+            tone="green",
+        )
 
     tr_left, tr_right = st.columns(2)
 
@@ -1089,9 +1630,9 @@ elif selected_page == "04 — Transportation Optimization":
             go.Bar(
                 y=sup_comp_df["Supplier"],
                 x=sup_comp_df["Available Capacity"],
-                name="Supplier Capacity",
+                name="Available Capacity",
                 orientation="h",
-                marker_color="#94a3b8",
+                marker_color=THEME["slate_mid"],
             )
         )
         fig_sup.add_trace(
@@ -1100,7 +1641,7 @@ elif selected_page == "04 — Transportation Optimization":
                 x=sup_comp_df["Allocated Units"],
                 name="Optimal Units Shipped",
                 orientation="h",
-                marker_color="#1E4D3B",
+                marker_color=THEME["navy"],
             )
         )
         fig_sup.update_layout(
@@ -1108,10 +1649,8 @@ elif selected_page == "04 — Transportation Optimization":
             title="Supplier Capacity vs. Optimal Shipped Units",
             xaxis_title="Units",
             yaxis_title="",
-            height=380,
-            margin=dict(l=20, r=20, t=50, b=20),
         )
-        st.plotly_chart(fig_sup, use_container_width=True)
+        st.plotly_chart(style_plotly_fig(fig_sup, height=380), use_container_width=True)
 
     with tr_right:
         store_cost_df = (
@@ -1127,11 +1666,10 @@ elif selected_page == "04 — Transportation Optimization":
             y="Store",
             orientation="h",
             title="Top 15 Destination Stores by Optimal Shipping Cost",
-            color_discrete_sequence=["#2a9d8f"],
+            color_discrete_sequence=[THEME["teal"]],
             labels={"Total_Route_Cost": "Total Route Cost ($)", "Store": ""},
         )
-        fig_store_cost.update_layout(height=380, margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_store_cost, use_container_width=True)
+        st.plotly_chart(style_plotly_fig(fig_store_cost, height=380), use_container_width=True)
 
     allocation_matrix = transport_df.pivot_table(
         index="Supplier",
@@ -1142,12 +1680,14 @@ elif selected_page == "04 — Transportation Optimization":
     fig_heatmap = px.imshow(
         allocation_matrix,
         labels=dict(x="Destination Store", y="Supplier", color="Units Shipped"),
-        title="LP Optimal Shipment Matrix (Supplier × Store Allocation)",
-        color_continuous_scale="Greens",
+        title="LP Optimal Route Allocation Matrix (Supplier × Store)",
+        color_continuous_scale=["#F4F7F8", "#9EC8C6", "#1D7370", "#142B3B"],
         aspect="auto",
     )
-    fig_heatmap.update_layout(height=340, margin=dict(l=20, r=20, t=50, b=20))
-    st.plotly_chart(fig_heatmap, use_container_width=True)
+    st.plotly_chart(
+        style_plotly_fig(fig_heatmap, height=340, is_heatmap=True),
+        use_container_width=True,
+    )
 
     st.markdown("#### Linear Programming Optimal Shipment Plan")
     tf_col1, tf_col2 = st.columns(2)
@@ -1155,7 +1695,7 @@ elif selected_page == "04 — Transportation Optimization":
     with tf_col1:
         sup_options = sorted(transport_df["Supplier"].unique().tolist())
         selected_sups = st.multiselect(
-            "Filter by Supplier (leave empty for all)",
+            "Filter by Supplier (all included by default)",
             options=sup_options,
             default=[],
         )
@@ -1163,7 +1703,7 @@ elif selected_page == "04 — Transportation Optimization":
     with tf_col2:
         store_options = sorted(transport_df["Store"].unique().tolist())
         selected_dest_stores = st.multiselect(
-            "Filter by Destination Store (leave empty for all)",
+            "Filter by Destination Store (all included by default)",
             options=store_options,
             default=[],
         )
@@ -1196,28 +1736,29 @@ elif selected_page == "04 — Transportation Optimization":
 # ---------------------------------------------------------------------------
 # MODULE 05: DATA MANAGEMENT
 # ---------------------------------------------------------------------------
-elif selected_page == "05 — Data Management":
-    st.subheader("05 — Data Management")
-    st.caption(
-        "Dataset health diagnostics, schema validation, data quality auditing, and custom CSV upload pipeline."
+elif selected_page == "Data Management":
+    render_section_header(
+        "Data Engineering",
+        "Data Management",
+        "Dataset health diagnostics, schema validation, data quality auditing, and custom CSV ingestion.",
     )
 
     sales_net, returns, inv = get_active_datasets()
 
-    banner_col, btn_col = st.columns([3.2, 1])
+    banner_col, btn_col = st.columns([3.3, 1])
     with banner_col:
         if "custom_datasets" in st.session_state:
             st.success(
-                "Currently running on **Custom Uploaded Retail Datasets**. All analytics, ML forecasting, and optimization modules reflect your uploaded files."
+                "Validation active: Running on custom uploaded retail CSV datasets across all six modules."
             )
         else:
             st.info(
-                "Currently running on the **Default Cleaned Retail Dataset** (`data/processed/`)."
+                "Validation active: Running on the default processed retail dataset (`data/processed/`)."
             )
 
     with btn_col:
         if "custom_datasets" in st.session_state:
-            if st.button("Reset to Default Dataset", use_container_width=True):
+            if st.button("Reset Default Dataset", use_container_width=True):
                 for key in [
                     "custom_datasets",
                     "upload_audit_df",
@@ -1231,37 +1772,59 @@ elif selected_page == "05 — Data Management":
                     st.session_state.pop(key, None)
                 st.rerun()
 
+    min_dt = sales_net["Transaction Date"].min().strftime("%Y-%m-%d")
+    max_dt = sales_net["Transaction Date"].max().strftime("%Y-%m-%d")
+    active_skus_count = int(inv[inv["Is_Active_Stock"] == 1]["Product No"].nunique())
+
     d1, d2, d3, d4 = st.columns(4)
-    d1.metric("Net Sales Records", f"{len(sales_net):,}")
-    d2.metric("Return Records", f"{len(returns):,}")
-    d3.metric("Clean Inventory Records", f"{len(inv):,}")
-    d4.metric(
-        "Retail Coverage",
-        f"{sales_net['Store'].nunique()} Stores",
-        delta=f"{inv[inv['Is_Active_Stock'] == 1]['Product No'].nunique():,} Active SKUs",
-    )
+    with d1:
+        render_kpi_card(
+            "Net Sales Rows",
+            f"{len(sales_net):,}",
+            f"{min_dt} to {max_dt}",
+            tone="teal",
+        )
+    with d2:
+        render_kpi_card(
+            "Return Rows",
+            f"{len(returns):,}",
+            "Separated return ledger",
+            tone="muted",
+        )
+    with d3:
+        render_kpi_card(
+            "Valid Inventory Rows",
+            f"{len(inv):,}",
+            f"{int((inv['Is_Active_Stock'] == 1).sum()):,} active records",
+            tone="green",
+        )
+    with d4:
+        render_kpi_card(
+            "Entity Coverage",
+            f"{sales_net['Store'].nunique()} Stores",
+            f"{active_skus_count:,} active products",
+            tone="teal",
+        )
 
-    st.markdown("---")
-
-    st.markdown("#### Upload & Process Custom Retail CSV Datasets")
-    with st.expander("Expected CSV Schema Requirements", expanded=False):
+    st.markdown("#### Upload Custom Retail Datasets")
+    with st.expander("Required CSV Schema Specification", expanded=False):
         st.markdown(
             """
-            * **Retail Sales CSV:** Must include `Transaction Date`, `Store`, `Product No`, `Product Category`, `Qty Sold`, and `Sales Amount` (optional: `Gross Profit`, `Cost of Goods Sold`, `Sales Type`, `Reason of Return`).
-            * **Retail Inventory CSV:** Must include `Product No`, `Product Category`, `Supplier`, `Qty on hand`, and `Stock Unit Cost Price` (optional: `Start Date`, `End Date`, `Store`).
+            * **Retail Sales CSV:** `Transaction Date`, `Store`, `Product No`, `Product Category`, `Qty Sold`, `Sales Amount` *(optional: `Gross Profit`, `Cost of Goods Sold`, `Sales Type`, `Reason of Return`)*.
+            * **Retail Inventory CSV:** `Product No`, `Product Category`, `Supplier`, `Qty on hand`, `Stock Unit Cost Price` *(optional: `Start Date`, `End Date`, `Store`)*.
             """
         )
 
     up_col1, up_col2 = st.columns(2)
     with up_col1:
         uploaded_sales = st.file_uploader(
-            "Upload Retail Sales CSV",
+            "Retail Sales CSV File",
             type=["csv"],
             key="uploader_sales_csv",
         )
     with up_col2:
         uploaded_inv = st.file_uploader(
-            "Upload Retail Inventory CSV",
+            "Retail Inventory CSV File",
             type=["csv"],
             key="uploader_inv_csv",
         )
@@ -1269,7 +1832,7 @@ elif selected_page == "05 — Data Management":
     if uploaded_sales is not None and uploaded_inv is not None:
         if st.button("Validate & Process Uploaded Datasets", type="primary"):
             try:
-                with st.spinner("Validating schemas and cleaning uploaded datasets..."):
+                with st.spinner("Validating schemas and auditing records..."):
                     raw_sales_df = pd.read_csv(uploaded_sales)
                     raw_inv_df = pd.read_csv(uploaded_inv)
                     s_clean, r_clean, i_clean, audit_df = validate_and_process_uploaded_data(
@@ -1286,31 +1849,22 @@ elif selected_page == "05 — Data Management":
                         "forecast_active_model",
                     ]:
                         st.session_state.pop(stale_key, None)
-                st.success("Validation passed! Custom datasets are now active across all modules.")
+                st.success("Validation passed. Custom datasets are now active across all modules.")
                 st.rerun()
             except Exception as exc:
-                st.error(f"Validation Error: {exc}")
+                st.error(f"Dataset Validation Error: {exc}")
 
     if "upload_audit_df" in st.session_state:
-        st.markdown("#### Uploaded Dataset Data Quality Audit Report")
+        st.markdown("#### Data Quality Audit Report")
         st.dataframe(
             st.session_state["upload_audit_df"].style.format({"Count": "{:,}"}),
             use_container_width=True,
             hide_index=True,
         )
 
-    st.markdown("---")
-
-    st.markdown("#### Active Dataset Health & Data Preview")
-    min_dt = sales_net["Transaction Date"].min().strftime("%Y-%m-%d")
-    max_dt = sales_net["Transaction Date"].max().strftime("%Y-%m-%d")
-    active_inv_rows = int((inv["Is_Active_Stock"] == 1).sum())
-    st.caption(
-        f"Sales Date Coverage: **{min_dt}** to **{max_dt}** • Active Stock Records: **{active_inv_rows:,}** / **{len(inv):,}**"
-    )
-
+    st.markdown("#### Dataset Previews & Schema Diagnostics")
     tab_sales, tab_returns, tab_inv, tab_schema = st.tabs(
-        ["Net Sales Preview", "Returns Preview", "Inventory Preview", "Column & Null Diagnostics"]
+        ["Net Sales", "Returns", "Inventory", "Column Diagnostics"]
     )
 
     with tab_sales:
@@ -1362,21 +1916,20 @@ elif selected_page == "05 — Data Management":
         )
 
 # ---------------------------------------------------------------------------
-# MODULE 06: REPORTS AND INSIGHTS
+# MODULE 06: REPORTS & INSIGHTS
 # ---------------------------------------------------------------------------
-elif selected_page == "06 — Reports and Insights":
-    st.subheader("06 — Reports and Insights")
-    st.caption(
-        "Cross-module executive synthesis, automated operational recommendations, and downloadable decision reports."
+elif selected_page == "Reports & Insights":
+    render_section_header(
+        "Decision Support",
+        "Reports & Insights",
+        "Cross-module executive synthesis, structured operational recommendations, and downloadable report packages.",
     )
 
     sales_net, returns, inv = get_active_datasets()
     use_custom = "custom_datasets" in st.session_state
 
-    # 1. Sales KPIs
     kpis = compute_executive_kpis(sales_net, returns, inv)
 
-    # 2. Ensure Forecasting outputs exist (use session state if customized, else run defaults)
     if (
         "forecast_results_df" in st.session_state
         and "forecast_future_df" in st.session_state
@@ -1393,14 +1946,12 @@ elif selected_page == "06 — Reports and Insights":
         st.session_state["forecast_future_df"] = future_df
         st.session_state["forecast_active_model"] = active_model
 
-    # 3. Ensure Inventory Policy exists
     if "inv_opt_df" in st.session_state:
         inv_opt_active = st.session_state["inv_opt_df"]
     else:
         inv_opt_active = compute_inventory_policy(get_inventory_base(use_custom))
         st.session_state["inv_opt_df"] = inv_opt_active
 
-    # 4. Ensure Transportation Plan exists
     if "transport_df" in st.session_state and "transport_summary" in st.session_state:
         transport_df = st.session_state["transport_df"]
         transport_summary = st.session_state["transport_summary"]
@@ -1420,7 +1971,6 @@ elif selected_page == "06 — Reports and Insights":
         st.session_state["transport_df"] = transport_df
         st.session_state["transport_summary"] = transport_summary
 
-    # Derived summary figures
     active_model_row = results_df[results_df["Model"] == active_model].iloc[0]
     forecast_horizon = len(future_df)
     total_forecast_units = float(future_df["Forecasted_Qty"].sum())
@@ -1444,51 +1994,94 @@ elif selected_page == "06 — Reports and Insights":
     top_supplier = transport_df.groupby("Supplier")["Units_Shipped"].sum().idxmax()
     top_cost_store = transport_df.groupby("Store")["Total_Route_Cost"].sum().idxmax()
 
-    # Cross-Module Headline KPIs
     r1, r2, r3, r4 = st.columns(4)
-    r1.metric("Net Revenue / Margin", f"${kpis['total_net_revenue']:,.2f}", delta=f"{kpis['profit_margin_pct']:.2f}% margin")
-    r2.metric(f"{forecast_horizon}-Day Forecast", f"{total_forecast_units:,.0f} units", delta=f"{active_model} ({active_model_row['MAPE (%)']:.2f}% MAPE)")
-    r3.metric("Replenishment Needed", f"{total_reorder_units:,.0f} units", delta=f"{understocked_skus:,} / {total_skus:,} SKUs")
-    r4.metric("Optimal Logistics Cost", f"${transport_summary['optimal_cost']:,.2f}", delta=f"{transport_summary['savings_pct']:.1f}% saved")
+    with r1:
+        render_kpi_card(
+            "Net Revenue",
+            format_compact_currency(kpis["total_net_revenue"]),
+            f"↗ {kpis['profit_margin_pct']:.2f}% gross margin",
+            tone="green",
+        )
+    with r2:
+        render_kpi_card(
+            f"{forecast_horizon}-Day Forecast",
+            f"{total_forecast_units:,.0f}",
+            f"{active_model} ({active_model_row['MAPE (%)']:.2f}% MAPE)",
+            tone="teal",
+        )
+    with r3:
+        render_kpi_card(
+            "Reorder Required",
+            f"{total_reorder_units:,.0f}",
+            f"{understocked_skus:,} of {total_skus:,} SKUs below ROP",
+            tone="red" if understocked_skus > 0 else "green",
+        )
+    with r4:
+        render_kpi_card(
+            "Optimal Freight Cost",
+            f"${transport_summary['optimal_cost']:,.2f}",
+            f"↗ {transport_summary['savings_pct']:.1f}% savings vs. baseline",
+            tone="green",
+        )
 
-    st.markdown("---")
-
-    # Automated Strategic & Operational Insights
-    st.markdown("#### Automated Decision-Support Insights")
+    st.markdown("#### Structured Operational Recommendations")
     in_col1, in_col2 = st.columns(2)
 
     with in_col1:
-        st.success(
-            f"**1. Commercial & Sales Performance**\n\n"
-            f"Net revenue reached **${kpis['total_net_revenue']:,.2f}** with **${kpis['total_gross_profit']:,.2f}** gross profit "
-            f"(**{kpis['profit_margin_pct']:.2f}%** margin) across **{kpis['total_units_sold']:,.0f}** units sold. "
-            f"**{top_store}** leads store revenue and **{top_category}** leads product categories, while return transactions remain at **{kpis['return_rate_pct']:.2f}%**."
-        )
-        st.warning(
-            f"**3. Inventory Replenishment & Working Capital**\n\n"
-            f"**{understocked_skus:,} SKUs** are below their Reorder Point and require **{total_reorder_units:,.0f} replenishment units** "
-            f"(led by **{top_reorder_cat}**). Meanwhile, **{overstocked_skus:,} SKUs** are flagged as overstocked—offering an opportunity to reduce "
-            f"the **${est_holding_cost:,.2f}** estimated annual holding cost."
+        st.markdown(
+            f"""
+            <div class="insight-card insight-card-positive">
+                <p class="insight-title">01. Commercial &amp; Margin Performance</p>
+                <p class="insight-body">
+                    Net revenue reached <strong>${kpis['total_net_revenue']:,.2f}</strong> with
+                    <strong>${kpis['total_gross_profit']:,.2f}</strong> gross profit
+                    (<strong>{kpis['profit_margin_pct']:.2f}%</strong> margin) across
+                    <strong>{kpis['total_units_sold']:,.0f}</strong> units sold.
+                    <strong>{top_store}</strong> leads store revenue and <strong>{top_category}</strong>
+                    leads category sales, with a <strong>{kpis['return_rate_pct']:.2f}%</strong> return rate.
+                </p>
+            </div>
+            <div class="insight-card insight-card-warning">
+                <p class="insight-title">03. Inventory Replenishment &amp; Working Capital</p>
+                <p class="insight-body">
+                    <strong>{understocked_skus:,} SKUs</strong> are currently below their Reorder Point and require
+                    <strong>{total_reorder_units:,.0f} replenishment units</strong> (led by
+                    <strong>{top_reorder_cat}</strong>). Reviewing the <strong>{overstocked_skus:,} overstocked SKUs</strong>
+                    can further reduce the <strong>${est_holding_cost:,.2f}</strong> estimated annual holding cost.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
     with in_col2:
-        st.info(
-            f"**2. Demand Forecasting Outlook**\n\n"
-            f"**{active_model}** achieved **{active_model_row['RMSE']:.2f} RMSE** and **{active_model_row['MAPE (%)']:.2f}% MAPE** on the chronological holdout. "
-            f"Over the next **{forecast_horizon} days**, aggregate demand is projected at **{total_forecast_units:,.0f} units**, "
-            f"peaking on **{peak_forecast_date}** (**{peak_forecast_row['Forecasted_Qty']:,.1f} units**)."
-        )
-        st.success(
-            f"**4. Supply Chain & LP Transportation Plan**\n\n"
-            f"The HiGHS Linear Programming solver allocated all **{transport_summary['total_demand_units']:,.0f} replenishment units** across "
-            f"**{transport_summary['active_routes']} optimal routes** for **${transport_summary['optimal_cost']:,.2f}**—saving "
-            f"**${transport_summary['savings']:,.2f} ({transport_summary['savings_pct']:.1f}%)** vs. the simulated baseline. "
-            f"**{top_supplier}** carries the largest shipment volume, while **{top_cost_store}** incurs the highest inbound freight cost."
+        st.markdown(
+            f"""
+            <div class="insight-card">
+                <p class="insight-title">02. Demand Forecasting Outlook</p>
+                <p class="insight-body">
+                    <strong>{active_model}</strong> achieved <strong>{active_model_row['RMSE']:.2f} RMSE</strong> and
+                    <strong>{active_model_row['MAPE (%)']:.2f}% MAPE</strong> on the chronological holdout.
+                    Over the next <strong>{forecast_horizon} days</strong>, demand is projected at
+                    <strong>{total_forecast_units:,.0f} units</strong>, peaking on
+                    <strong>{peak_forecast_date}</strong> (<strong>{peak_forecast_row['Forecasted_Qty']:,.1f} units</strong>).
+                </p>
+            </div>
+            <div class="insight-card insight-card-positive">
+                <p class="insight-title">04. Supply Chain &amp; LP Transportation Plan</p>
+                <p class="insight-body">
+                    The HiGHS solver allocated all <strong>{transport_summary['total_demand_units']:,.0f} replenishment units</strong>
+                    across <strong>{transport_summary['active_routes']} optimal routes</strong> for
+                    <strong>${transport_summary['optimal_cost']:,.2f}</strong>—saving
+                    <strong>${transport_summary['savings']:,.2f} ({transport_summary['savings_pct']:.1f}%)</strong> vs. baseline.
+                    <strong>{top_supplier}</strong> handles the largest volume, while <strong>{top_cost_store}</strong>
+                    has the highest inbound route cost.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
-    st.markdown("---")
-
-    # Consolidated Executive Scorecard Table
     st.markdown("#### Consolidated Executive Scorecard")
     exec_summary_df = pd.DataFrame(
         [
@@ -1506,7 +2099,6 @@ elif selected_page == "06 — Reports and Insights":
     )
     st.dataframe(exec_summary_df, use_container_width=True, hide_index=True)
 
-    # Build Markdown Executive Brief
     report_md = f"""# Smart Business Operations Analytics — Executive Report
 
 ## Executive Summary Scorecard
@@ -1524,7 +2116,9 @@ elif selected_page == "06 — Reports and Insights":
 4. **Logistics Execution:** Dispatch replenishment orders using the **{transport_summary['active_routes']}-route** HiGHS optimal shipment plan (**${transport_summary['optimal_cost']:,.2f}**, saving **{transport_summary['savings_pct']:.1f}%** against baseline), led by supplier **{top_supplier}**.
 """
 
-    # Build Complete ZIP Bundle
+    with st.expander("Preview Executive Markdown Report", expanded=False):
+        st.markdown(report_md)
+
     zip_buffer = io.BytesIO()
     with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("Executive_Operations_Report.md", report_md)
@@ -1533,7 +2127,7 @@ elif selected_page == "06 — Reports and Insights":
         zf.writestr("inventory_optimization_results.csv", inv_opt_active.to_csv(index=False))
         zf.writestr("optimal_transportation_plan.csv", transport_df.to_csv(index=False))
 
-    st.markdown("#### Download Decision-Support Reports & Exports")
+    st.markdown("#### Export Decision-Support Deliverables")
     ex1, ex2, ex3, ex4, ex5 = st.columns(5)
 
     with ex1:
