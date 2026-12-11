@@ -211,6 +211,6 @@ Smart-Business-Operations-Analytics/
 ## 8. Author
 
 **Vidushi Subasinghe**  
-Undergraduate Student in Applied Data Science and Communication  
+BSc in Applied Data Science and Communication  
 General Sir John Kotelawala Defence University  
 GitHub: [@vidu-subasingha](https://github.com/vidu-subasingha)
