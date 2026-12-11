@@ -47,21 +47,20 @@ st.set_page_config(
 )
 
 THEME = {
-    "navy": "#142B3B",          # Primary headings, primary chart series, active accents
-    "navy_hover": "#1D3C52",    # Button hover state
-    "teal": "#1D7370",          # Secondary analytics accent & highlights
-    "teal_soft": "#E7F2F1",     # Subtle teal pill/hover fill
-    "teal_mid": "#4E8E8C",      # Supporting chart tone
-    "slate_mid": "#8FA6B2",     # Neutral comparison bar tone
-    "bg": "#F4F7F8",            # Light cool-grey dashboard canvas
-    "card": "#FFFFFF",          # Crisp white card surface
-    "border": "#DCE4E8",        # Uniform 1px border
+    "navy": "#142B3B",          # Primary headings, actual sales, bold KPI values
+    "teal": "#1D7370",          # Forecasts, positive indicators, active selection accent
+    "teal_light": "#5BA3A0",    # Secondary comparisons (Gross Profit, Safety Stock, Capacity)
+    "teal_soft": "#E7F2F1",     # Subtle teal active sidebar & hover background
+    "teal_tint": "#B8D8D6",     # Supporting chart tone
+    "bg": "#F4F7F8",            # Page background canvas
+    "card": "#FFFFFF",          # Elevated card surface
+    "border": "#DCE4E8",        # Subtle 1px card border
     "text": "#263746",          # Primary body text
-    "muted": "#5C6F7E",         # Secondary labels & descriptions
-    "green": "#15803D",         # Positive results & online status
-    "green_bg": "#DCFCE7",      # Soft green badge surface
-    "red": "#B91C1C",           # Warnings, reorder alerts & negative variance
-    "red_bg": "#FEE2E2",        # Soft red badge surface
+    "muted": "#5C6F7E",         # Secondary descriptions & axis labels
+    "green": "#15803D",         # Meaningful positive status (Optimal, Online)
+    "green_bg": "#DCFCE7",      # Soft green status pill background
+    "amber": "#B45309",         # Meaningful caution status (Overstocked, Moderate Return Rate)
+    "red": "#B91C1C",           # Meaningful alert status (Understocked / Reorder Now)
 }
 
 st.markdown(
@@ -73,7 +72,7 @@ html, body, [class*="css"], .stMarkdown, p, li, label, input, select, textarea {
     color: {THEME["text"]};
 }}
 body, p, .stMarkdown p {{
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.55;
 }}
@@ -81,52 +80,17 @@ body, p, .stMarkdown p {{
     background-color: {THEME["bg"]};
 }}
 .block-container {{
-    padding-top: 1.4rem;
+    padding-top: 1.35rem;
     padding-bottom: 2.5rem;
-    max-width: 1400px;
+    max-width: 1420px;
 }}
-.app-main-title {{
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: {THEME["navy"]};
-    margin: 0;
-}}
-.section-eyebrow {{
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: {THEME["teal"]};
-    margin-bottom: 4px;
-}}
-.section-heading {{
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    color: {THEME["navy"]};
-    margin: 0;
-}}
-.section-subtext {{
-    font-size: 14px;
-    font-weight: 400;
-    color: {THEME["muted"]};
-    margin: 3px 0 0 0;
-}}
-h4 {{
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    color: {THEME["navy"]} !important;
-    margin-top: 0.4rem !important;
-    margin-bottom: 0.6rem !important;
-}}
+
+/* Main Header (Consistent Across All Modules) */
 .enterprise-header {{
     background-color: {THEME["card"]};
     border: 1px solid {THEME["border"]};
     border-radius: 10px;
-    padding: 20px 24px;
+    padding: 18px 24px;
     margin-bottom: 1.25rem;
     display: flex;
     justify-content: space-between;
@@ -139,10 +103,19 @@ h4 {{
     align-items: center;
     gap: 14px;
 }}
+.app-main-title {{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: {THEME["navy"]};
+    margin: 0;
+}}
 .header-subtitle {{
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 400;
     color: {THEME["muted"]};
-    margin: 4px 0 0 0;
+    margin: 3px 0 0 0;
 }}
 .header-meta-group {{
     display: flex;
@@ -150,15 +123,28 @@ h4 {{
     gap: 10px;
     flex-wrap: wrap;
 }}
+.source-pill {{
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    background-color: {THEME["bg"]};
+    border: 1px solid {THEME["border"]};
+    color: {THEME["text"]};
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 12px;
+    border-radius: 999px;
+}}
 .status-pill-online {{
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    height: 30px;
     background-color: {THEME["green_bg"]};
     color: {THEME["green"]};
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    padding: 5px 12px;
+    padding: 0 12px;
     border-radius: 999px;
 }}
 .status-dot-green {{
@@ -168,53 +154,79 @@ h4 {{
     background-color: {THEME["green"]};
     display: inline-block;
 }}
-.source-pill {{
-    display: inline-flex;
-    align-items: center;
-    background-color: {THEME["bg"]};
-    border: 1px solid {THEME["border"]};
-    color: {THEME["text"]};
-    font-size: 12.5px;
-    font-weight: 500;
-    padding: 5px 12px;
-    border-radius: 999px;
+
+/* Section Headings */
+.section-eyebrow {{
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {THEME["teal"]};
+    margin-bottom: 3px;
 }}
+.section-heading {{
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: {THEME["navy"]};
+    margin: 0;
+}}
+.section-subtext {{
+    font-size: 13.5px;
+    font-weight: 400;
+    color: {THEME["muted"]};
+    margin: 2px 0 0 0;
+}}
+h4 {{
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    color: {THEME["navy"]} !important;
+    margin-top: 0.4rem !important;
+    margin-bottom: 0.6rem !important;
+}}
+
+/* Uniform KPI Cards */
 .kpi-card {{
     background-color: {THEME["card"]};
     border: 1px solid {THEME["border"]};
     border-radius: 10px;
     padding: 18px 20px;
-    margin-bottom: 0.75rem;
-    min-height: 124px;
+    margin-bottom: 0.85rem;
+    height: 126px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }}
 .kpi-label {{
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12.5px;
+    font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: {THEME["muted"]};
     margin: 0;
 }}
 .kpi-value {{
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
     color: {THEME["navy"]};
-    margin: 6px 0;
+    margin: 4px 0;
 }}
 .kpi-footer {{
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 500;
     margin: 0;
 }}
 .kpi-tone-teal {{ color: {THEME["teal"]}; }}
 .kpi-tone-green {{ color: {THEME["green"]}; }}
+.kpi-tone-amber {{ color: {THEME["amber"]}; }}
 .kpi-tone-red {{ color: {THEME["red"]}; }}
 .kpi-tone-muted {{ color: {THEME["muted"]}; }}
+
+/* Uniform Card Styling for Charts, Expanders & Tables */
 div[data-testid="stPlotlyChart"],
 div[data-testid="stExpander"],
 div[data-testid="stDataFrame"] {{
@@ -224,8 +236,10 @@ div[data-testid="stDataFrame"] {{
 }}
 div[data-testid="stPlotlyChart"] {{
     padding: 12px 14px 6px 14px;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.65rem;
 }}
+
+/* Sidebar Redesign */
 section[data-testid="stSidebar"] {{
     background-color: {THEME["card"]};
     border-right: 1px solid {THEME["border"]};
@@ -233,23 +247,24 @@ section[data-testid="stSidebar"] {{
 .sidebar-brand-card {{
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 6px 4px 12px 4px;
+    gap: 12px;
+    padding: 8px 6px 16px 6px;
     border-bottom: 1px solid {THEME["border"]};
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }}
 .sidebar-brand-name {{
-    font-size: 15px;
+    font-size: 17.5px;
     font-weight: 700;
+    letter-spacing: -0.015em;
     color: {THEME["navy"]};
-    line-height: 1.25;
+    line-height: 1.2;
     margin: 0;
 }}
 .sidebar-brand-role {{
-    font-size: 12px;
-    font-weight: 400;
+    font-size: 12.5px;
+    font-weight: 500;
     color: {THEME["muted"]};
-    margin: 2px 0 0 0;
+    margin: 3px 0 0 0;
 }}
 .sidebar-nav-heading {{
     font-size: 11px;
@@ -257,20 +272,33 @@ section[data-testid="stSidebar"] {{
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: {THEME["muted"]};
-    margin: 4px 0 6px 4px;
+    margin: 4px 0 8px 6px;
 }}
-section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
+section[data-testid="stSidebar"] div[role="radiogroup"] {{
+    gap: 6px;
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label p {{
     font-size: 14px !important;
     font-weight: 500 !important;
     color: {THEME["text"]} !important;
 }}
-section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
-    padding: 8px 10px;
-    border-radius: 8px;
-    margin-bottom: 2px;
-}}
 section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
-    background-color: {THEME["teal_soft"]};
+    background-color: {THEME["bg"]};
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
+    background-color: {THEME["teal_soft"]} !important;
+    border-color: rgba(29, 115, 112, 0.25) !important;
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {{
+    color: {THEME["teal"]} !important;
+    font-weight: 600 !important;
 }}
 .sidebar-meta-card {{
     background-color: {THEME["bg"]};
@@ -281,6 +309,8 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
     line-height: 1.65;
     color: {THEME["muted"]};
 }}
+
+/* Structured Insight Cards */
 .insight-card {{
     background-color: {THEME["card"]};
     border: 1px solid {THEME["border"]};
@@ -303,12 +333,14 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
     line-height: 1.55;
     margin: 0;
 }}
+
+/* Buttons */
 .stButton > button[kind="primary"],
 .stDownloadButton > button[kind="primary"] {{
     background-color: {THEME["navy"]} !important;
     border-color: {THEME["navy"]} !important;
     color: #FFFFFF !important;
-    font-size: 14px !important;
+    font-size: 13.5px !important;
     font-weight: 500 !important;
     border-radius: 8px !important;
 }}
@@ -323,6 +355,8 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
     font-size: 13.5px !important;
     font-weight: 500 !important;
 }}
+
+/* Responsive Adjustments */
 @media (max-width: 768px) {{
     .block-container {{
         padding-left: 0.9rem;
@@ -330,17 +364,18 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
         padding-top: 0.9rem;
     }}
     .app-main-title {{
-        font-size: 24px;
+        font-size: 21px;
     }}
     .enterprise-header {{
-        padding: 16px 18px;
-    }}
-    .kpi-value {{
-        font-size: 24px;
+        padding: 14px 16px;
     }}
     .kpi-card {{
-        min-height: 108px;
+        height: auto;
+        min-height: 110px;
         padding: 14px 16px;
+    }}
+    .kpi-value {{
+        font-size: 23px;
     }}
 }}
 </style>""",
@@ -351,14 +386,14 @@ section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
 # ---------------------------------------------------------------------------
 # REUSABLE UI COMPONENTS (BRAND MARK, SECTION HEADER, KPI CARD, PLOTLY STYLE)
 # ---------------------------------------------------------------------------
-def get_brand_mark_svg(size: int = 36) -> str:
-    """Return a minimal geometric SVG brand mark in Navy and Teal."""
+def get_brand_mark_svg(size: int = 40) -> str:
+    """Return a clean geometric SVG brand mark in Navy and Teal."""
     return (
-        f'<svg width="{size}" height="{size}" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="36" height="36" rx="8" fill="#142B3B"/>'
-        '<rect x="8" y="19" width="4.5" height="9" rx="1.5" fill="#8FA6B2"/>'
-        '<rect x="15.75" y="14" width="4.5" height="14" rx="1.5" fill="#1D7370"/>'
-        '<rect x="23.5" y="9" width="4.5" height="19" rx="1.5" fill="#FFFFFF"/>'
+        f'<svg width="{size}" height="{size}" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="40" height="40" rx="9" fill="#142B3B"/>'
+        '<rect x="9" y="21" width="5" height="10" rx="1.5" fill="#5BA3A0"/>'
+        '<rect x="17.5" y="15" width="5" height="16" rx="1.5" fill="#1D7370"/>'
+        '<rect x="26" y="9" width="5" height="22" rx="1.5" fill="#FFFFFF"/>'
         "</svg>"
     )
 
@@ -366,7 +401,7 @@ def get_brand_mark_svg(size: int = 36) -> str:
 def render_section_header(eyebrow: str, title: str, subtitle: str) -> None:
     """Render a standardized enterprise section header."""
     st.markdown(
-        f'<div style="margin: 0.15rem 0 1rem 0;">'
+        f'<div style="margin: 0.1rem 0 1rem 0;">'
         f'<div class="section-eyebrow">{eyebrow}</div>'
         f'<h2 class="section-heading">{title}</h2>'
         f'<p class="section-subtext">{subtitle}</p>'
@@ -376,7 +411,7 @@ def render_section_header(eyebrow: str, title: str, subtitle: str) -> None:
 
 
 def render_kpi_card(label: str, value: str, subtext: str, tone: str = "teal") -> None:
-    """Render a consistent white KPI card with tabular numerals and semantic subtext."""
+    """Render a uniform KPI card with dark navy bold values and semantic subtext."""
     tone_class = f"kpi-tone-{tone}"
     st.markdown(
         f'<div class="kpi-card">'
@@ -389,7 +424,7 @@ def render_kpi_card(label: str, value: str, subtext: str, tone: str = "teal") ->
 
 
 def format_compact_currency(amount: float) -> str:
-    """Format large dollar figures cleanly (e.g., $11.22M) while preserving readability."""
+    """Format large dollar figures cleanly (e.g., $11.22M) while preserving precision."""
     abs_val = abs(amount)
     if abs_val >= 1_000_000:
         return f"${amount / 1_000_000:,.2f}M"
@@ -398,12 +433,18 @@ def format_compact_currency(amount: float) -> str:
     return f"${amount:,.2f}"
 
 
-def style_plotly_fig(fig: go.Figure, height: int = 370, is_heatmap: bool = False) -> go.Figure:
-    """Apply consistent Inter typography, Navy/Teal styling, and clean gridlines to all charts."""
+def style_plotly_fig(
+    fig: go.Figure,
+    height: int = 370,
+    is_heatmap: bool = False,
+    x_tickformat: str | None = None,
+    y_tickformat: str | None = None,
+) -> go.Figure:
+    """Standardize chart typography, Navy/Teal hierarchy, number formats, and clean grid-free axes."""
     fig.update_layout(
         font=dict(family="Inter, sans-serif", size=12.5, color=THEME["text"]),
         title=dict(
-            font=dict(family="Inter, sans-serif", size=16, color=THEME["navy"]),
+            font=dict(family="Inter, sans-serif", size=15.5, color=THEME["navy"]),
             x=0.01,
             xanchor="left",
         ),
@@ -428,14 +469,18 @@ def style_plotly_fig(fig: go.Figure, height: int = 370, is_heatmap: bool = False
     if not is_heatmap:
         fig.update_xaxes(
             showgrid=False,
+            showline=True,
             linecolor=THEME["border"],
+            tickformat=x_tickformat,
             tickfont=dict(color=THEME["muted"], size=11.5),
             title_font=dict(color=THEME["muted"], size=12),
         )
         fig.update_yaxes(
-            showgrid=True,
-            gridcolor="#E9EFF2",
+            showgrid=False,
+            showline=True,
+            linecolor=THEME["border"],
             zeroline=False,
+            tickformat=y_tickformat,
             tickfont=dict(color=THEME["muted"], size=11.5),
             title_font=dict(color=THEME["muted"], size=12),
         )
@@ -718,26 +763,31 @@ def validate_and_process_uploaded_data(
 
 
 # ---------------------------------------------------------------------------
-# SIDEBAR & APPLICATION HEADER
+# SIDEBAR & PERSISTENT APPLICATION HEADER
 # ---------------------------------------------------------------------------
 st.sidebar.markdown(
-    f'<div class="sidebar-brand-card">{get_brand_mark_svg(34)}'
+    f'<div class="sidebar-brand-card">{get_brand_mark_svg(40)}'
     '<div><p class="sidebar-brand-name">Smart Operations</p>'
     '<p class="sidebar-brand-role">Enterprise Analytics Suite</p></div></div>'
     '<div class="sidebar-nav-heading">Analytics Modules</div>',
     unsafe_allow_html=True,
 )
 
-PAGES = [
-    "Executive Dashboard",
-    "Demand Forecasting",
-    "Inventory Management",
-    "Transportation",
-    "Data Management",
-    "Reports & Insights",
-]
+NAV_MAP = {
+    "▣  Executive Dashboard": "Executive Dashboard",
+    "◷  Demand Forecasting": "Demand Forecasting",
+    "◫  Inventory Management": "Inventory Management",
+    "⇄  Transportation": "Transportation",
+    "⛁  Data Management": "Data Management",
+    "▤  Reports & Insights": "Reports & Insights",
+}
 
-selected_page = st.sidebar.radio("Analytics Modules", PAGES, label_visibility="collapsed")
+selected_nav_label = st.sidebar.radio(
+    "Analytics Modules",
+    list(NAV_MAP.keys()),
+    label_visibility="collapsed",
+)
+selected_page = NAV_MAP[selected_nav_label]
 
 st.sidebar.divider()
 active_source_label = (
@@ -754,7 +804,7 @@ st.sidebar.markdown(
 
 st.markdown(
     f'<div class="enterprise-header">'
-    f'<div class="header-brand-group">{get_brand_mark_svg(40)}'
+    f'<div class="header-brand-group">{get_brand_mark_svg(38)}'
     '<div><h1 class="app-main-title">Smart Business Operations</h1>'
     '<p class="header-subtitle">Retail Commercial Intelligence, Machine Learning Forecasting &amp; Supply Chain Optimization</p></div></div>'
     f'<div class="header-meta-group"><span class="source-pill">{active_source_label}</span>'
@@ -770,7 +820,7 @@ if selected_page == "Executive Dashboard":
     render_section_header(
         "Business Performance Overview",
         "Executive Dashboard",
-        "Net revenue, gross profit margin, product category performance, and store-level sales trends.",
+        "Net revenue, gross profit margin, sales volume, inventory valuation, and store-level trends.",
     )
 
     sales_net, returns, inv = get_active_datasets()
@@ -847,7 +897,8 @@ if selected_page == "Executive Dashboard":
 
     kpis = compute_executive_kpis(sales_filtered, returns_filtered, inv_filtered)
 
-    k1, k2, k3, k4 = st.columns(4)
+    # 5 Distinct KPI Cards (Separating Sales Volume from Active Stock Value)
+    k1, k2, k3, k4, k5 = st.columns(5)
     with k1:
         render_kpi_card(
             "Net Revenue",
@@ -860,24 +911,33 @@ if selected_page == "Executive Dashboard":
             "Gross Profit",
             format_compact_currency(kpis["total_gross_profit"]),
             f"↗ {kpis['profit_margin_pct']:.2f}% profit margin",
-            tone="green",
+            tone="teal",
         )
     with k3:
         render_kpi_card(
             "Units Sold",
             f"{kpis['total_units_sold']:,.0f}",
-            f"Active stock: {format_compact_currency(kpis['active_stock_value'])}",
-            tone="teal",
+            f"{len(sales_filtered):,} net sales records",
+            tone="muted",
         )
     with k4:
-        return_tone = "red" if kpis["return_rate_pct"] > 8.0 else "muted"
+        ret_rate = kpis["return_rate_pct"]
+        ret_tone = "red" if ret_rate > 8.0 else ("amber" if ret_rate > 5.0 else "green")
         render_kpi_card(
-            "Return Rate",
-            f"{kpis['return_rate_pct']:.2f}%",
+            "Return Transaction Rate",
+            f"{ret_rate:.2f}%",
             f"{len(returns_filtered):,} return transactions",
-            tone=return_tone,
+            tone=ret_tone,
+        )
+    with k5:
+        render_kpi_card(
+            "Active Stock Value",
+            format_compact_currency(kpis["active_stock_value"]),
+            f"Exact: ${kpis['active_stock_value']:,.2f}",
+            tone="teal",
         )
 
+    # Monthly Revenue & Gross Profit Trend (Navy = Actual Sales, Lighter Teal = Secondary Comparison)
     monthly_df = get_monthly_trend(sales_filtered)
     fig_monthly = go.Figure()
     fig_monthly.add_trace(
@@ -885,10 +945,11 @@ if selected_page == "Executive Dashboard":
             x=monthly_df["Year_Month"],
             y=monthly_df["Sales Amount"],
             mode="lines+markers",
-            name="Net Revenue",
+            name="Net Revenue (Actual Sales)",
             line=dict(color=THEME["navy"], width=2.8, shape="spline"),
             fill="tozeroy",
-            fillcolor="rgba(20, 43, 59, 0.08)",
+            fillcolor="rgba(20, 43, 59, 0.07)",
+            hovertemplate="$%{y:,.2f}<extra>Net Revenue</extra>",
         )
     )
     fig_monthly.add_trace(
@@ -897,9 +958,10 @@ if selected_page == "Executive Dashboard":
             y=monthly_df["Gross Profit"],
             mode="lines+markers",
             name="Gross Profit",
-            line=dict(color=THEME["teal"], width=2.8, shape="spline"),
+            line=dict(color=THEME["teal_light"], width=2.6, shape="spline"),
             fill="tozeroy",
-            fillcolor="rgba(29, 115, 112, 0.10)",
+            fillcolor="rgba(91, 163, 160, 0.10)",
+            hovertemplate="$%{y:,.2f}<extra>Gross Profit</extra>",
         )
     )
     fig_monthly.update_layout(
@@ -908,8 +970,12 @@ if selected_page == "Executive Dashboard":
         yaxis_title="Amount ($)",
         hovermode="x unified",
     )
-    st.plotly_chart(style_plotly_fig(fig_monthly, height=370), use_container_width=True)
+    st.plotly_chart(
+        style_plotly_fig(fig_monthly, height=370, y_tickformat="$,.0f"),
+        use_container_width=True,
+    )
 
+    # Category & Sales Type Row
     c_left, c_right = st.columns([1.3, 1])
 
     with c_left:
@@ -929,7 +995,11 @@ if selected_page == "Executive Dashboard":
             color_discrete_sequence=[THEME["navy"]],
             labels={"Sales Amount": "Net Revenue ($)", "Product Category": ""},
         )
-        st.plotly_chart(style_plotly_fig(fig_cats, height=380), use_container_width=True)
+        fig_cats.update_traces(hovertemplate="%{y}: $%{x:,.2f}<extra></extra>")
+        st.plotly_chart(
+            style_plotly_fig(fig_cats, height=380, x_tickformat="$,.0f"),
+            use_container_width=True,
+        )
 
     with c_right:
         sales_type_df = (
@@ -947,17 +1017,22 @@ if selected_page == "Executive Dashboard":
             color_discrete_sequence=[
                 THEME["navy"],
                 THEME["teal"],
-                THEME["teal_mid"],
-                THEME["slate_mid"],
-                "#CBD5E1",
+                THEME["teal_light"],
+                THEME["teal_tint"],
+                "#DCE4E8",
             ],
         )
-        fig_type.update_traces(textposition="inside", textinfo="percent+label")
+        fig_type.update_traces(
+            textposition="inside",
+            textinfo="percent+label",
+            hovertemplate="%{label}: $%{value:,.2f} (%{percent})<extra></extra>",
+        )
         st.plotly_chart(
             style_plotly_fig(fig_type, height=380, is_heatmap=True),
             use_container_width=True,
         )
 
+    # Store & Day-of-Week Row
     s_left, s_right = st.columns(2)
 
     with s_left:
@@ -974,10 +1049,14 @@ if selected_page == "Executive Dashboard":
             y="Store",
             orientation="h",
             title="Top 10 Performing Stores by Net Revenue",
-            color_discrete_sequence=[THEME["teal"]],
+            color_discrete_sequence=[THEME["teal_light"]],
             labels={"Sales Amount": "Net Revenue ($)", "Store": ""},
         )
-        st.plotly_chart(style_plotly_fig(fig_stores, height=380), use_container_width=True)
+        fig_stores.update_traces(hovertemplate="%{y}: $%{x:,.2f}<extra></extra>")
+        st.plotly_chart(
+            style_plotly_fig(fig_stores, height=380, x_tickformat="$,.0f"),
+            use_container_width=True,
+        )
 
     with s_right:
         dow_df = get_day_of_week_sales(sales_filtered).reset_index()
@@ -989,7 +1068,11 @@ if selected_page == "Executive Dashboard":
             color_discrete_sequence=[THEME["navy"]],
             labels={"Day_of_Week": "Day of Week", "Qty Sold": "Units Sold"},
         )
-        st.plotly_chart(style_plotly_fig(fig_dow, height=380), use_container_width=True)
+        fig_dow.update_traces(hovertemplate="%{x}: %{y:,.0f} units<extra></extra>")
+        st.plotly_chart(
+            style_plotly_fig(fig_dow, height=380, y_tickformat=",.0f"),
+            use_container_width=True,
+        )
 
     with st.expander("Store Performance Breakdown Table", expanded=False):
         store_summary = (
@@ -1087,11 +1170,13 @@ elif selected_page == "Demand Forecasting":
             tone="muted",
         )
     with m3:
+        mape_val = active_metrics["MAPE (%)"]
+        mape_tone = "green" if mape_val <= 20.0 else ("amber" if mape_val <= 25.0 else "red")
         render_kpi_card(
             "Holdout MAPE",
-            f"{active_metrics['MAPE (%)']:.2f}%",
-            f"{test_days}-day validation split",
-            tone="green" if active_metrics["MAPE (%)"] < 22.0 else "red",
+            f"{mape_val:.2f}%",
+            f"{test_days}-day chronological holdout",
+            tone=mape_tone,
         )
     with m4:
         render_kpi_card(
@@ -1108,14 +1193,16 @@ elif selected_page == "Demand Forecasting":
         hide_index=True,
     )
 
+    # Navy = Actual Sales, Teal = Forecast / Predicted
     fig_val = go.Figure()
     fig_val.add_trace(
         go.Scatter(
             x=test_df["Transaction Date"],
             y=test_df[TARGET],
             mode="lines+markers",
-            name="Actual Daily Demand",
+            name="Actual Daily Sales",
             line=dict(color=THEME["navy"], width=2.5),
+            hovertemplate="%{y:,.0f} units<extra>Actual Sales</extra>",
         )
     )
     fig_val.add_trace(
@@ -1123,17 +1210,21 @@ elif selected_page == "Demand Forecasting":
             x=test_df["Transaction Date"],
             y=test_df["Predicted_Qty"],
             mode="lines+markers",
-            name=f"Predicted ({active_model})",
+            name=f"Forecast ({active_model})",
             line=dict(color=THEME["teal"], width=2.5, dash="dash"),
+            hovertemplate="%{y:,.1f} units<extra>Forecast</extra>",
         )
     )
     fig_val.update_layout(
-        title=f"{test_days}-Day Holdout Validation — Actual vs. Predicted Demand",
+        title=f"{test_days}-Day Holdout Validation — Actual Sales vs. Forecast",
         xaxis_title="Date",
         yaxis_title="Units Sold",
         hovermode="x unified",
     )
-    st.plotly_chart(style_plotly_fig(fig_val, height=370), use_container_width=True)
+    st.plotly_chart(
+        style_plotly_fig(fig_val, height=370, y_tickformat=",.0f"),
+        use_container_width=True,
+    )
 
     recent_history = daily_df.tail(60)
     fig_future = go.Figure()
@@ -1142,8 +1233,9 @@ elif selected_page == "Demand Forecasting":
             x=recent_history["Transaction Date"],
             y=recent_history[TARGET],
             mode="lines",
-            name="Historical Demand (Last 60 Recorded Days)",
-            line=dict(color=THEME["slate_mid"], width=2.2),
+            name="Actual Sales (Last 60 Recorded Days)",
+            line=dict(color=THEME["navy"], width=2.2),
+            hovertemplate="%{y:,.0f} units<extra>Actual Sales</extra>",
         )
     )
     fig_future.add_trace(
@@ -1151,19 +1243,23 @@ elif selected_page == "Demand Forecasting":
             x=future_df["Transaction Date"],
             y=future_df["Forecasted_Qty"],
             mode="lines+markers",
-            name=f"{horizon_days}-Day Recursive Forecast ({active_model})",
+            name=f"{horizon_days}-Day Forecast ({active_model})",
             line=dict(color=THEME["teal"], width=2.8),
             fill="tozeroy",
             fillcolor="rgba(29, 115, 112, 0.12)",
+            hovertemplate="%{y:,.1f} units<extra>Forecast</extra>",
         )
     )
     fig_future.update_layout(
         title=f"{horizon_days}-Day Future Daily Demand Forecast",
         xaxis_title="Date",
-        yaxis_title="Forecasted Units",
+        yaxis_title="Units",
         hovermode="x unified",
     )
-    st.plotly_chart(style_plotly_fig(fig_future, height=370), use_container_width=True)
+    st.plotly_chart(
+        style_plotly_fig(fig_future, height=370, y_tickformat=",.0f"),
+        use_container_width=True,
+    )
 
     with st.expander(f"View {horizon_days}-Day Forecast Schedule Table", expanded=False):
         schedule_df = future_df.copy()
@@ -1247,6 +1343,7 @@ elif selected_page == "Inventory Management":
     total_skus = len(inv_opt)
     understocked_skus = int((inv_opt["Stock_Status"] == "Understocked (Reorder Now)").sum())
     optimal_skus = int((inv_opt["Stock_Status"] == "Optimal").sum())
+    overstocked_skus = int((inv_opt["Stock_Status"] == "Overstocked").sum())
     total_reorder_units = float(inv_opt["Recommended_Order_Qty"].sum())
     est_holding_cost = float(
         (((inv_opt["EOQ"] / 2) + inv_opt["Safety_Stock"]) * inv_opt["Holding_Cost_Unit"]).sum()
@@ -1257,7 +1354,7 @@ elif selected_page == "Inventory Management":
         render_kpi_card(
             "Active Products",
             f"{total_skus:,}",
-            f"{optimal_skus:,} SKUs at optimal level",
+            f"{optimal_skus:,} optimal · {overstocked_skus:,} overstocked",
             tone="green",
         )
     with i2:
@@ -1271,7 +1368,7 @@ elif selected_page == "Inventory Management":
         render_kpi_card(
             "Replenishment Volume",
             f"{total_reorder_units:,.0f}",
-            "Recommended EOQ order units",
+            "↗ Recommended EOQ order units",
             tone="teal",
         )
     with i4:
@@ -1279,7 +1376,7 @@ elif selected_page == "Inventory Management":
             "Est. Holding Cost",
             format_compact_currency(est_holding_cost),
             f"Exact: ${est_holding_cost:,.2f} / yr",
-            tone="muted",
+            tone="amber" if overstocked_skus > 0 else "muted",
         )
 
     ic_left, ic_right = st.columns([1, 1.3])
@@ -1297,10 +1394,14 @@ elif selected_page == "Inventory Management":
             color_discrete_map={
                 "Optimal": THEME["navy"],
                 "Understocked (Reorder Now)": THEME["red"],
-                "Overstocked": THEME["teal"],
+                "Overstocked": THEME["teal_light"],
             },
         )
-        fig_status.update_traces(textposition="inside", textinfo="value+percent")
+        fig_status.update_traces(
+            textposition="inside",
+            textinfo="value+percent",
+            hovertemplate="%{label}: %{value:,} SKUs (%{percent})<extra></extra>",
+        )
         st.plotly_chart(
             style_plotly_fig(fig_status, height=380, is_heatmap=True),
             use_container_width=True,
@@ -1323,7 +1424,11 @@ elif selected_page == "Inventory Management":
             color_discrete_sequence=[THEME["teal"]],
             labels={"Recommended_Order_Qty": "Recommended Order Units", "Product_Category": ""},
         )
-        st.plotly_chart(style_plotly_fig(fig_reorder_cat, height=380), use_container_width=True)
+        fig_reorder_cat.update_traces(hovertemplate="%{y}: %{x:,.0f} units<extra></extra>")
+        st.plotly_chart(
+            style_plotly_fig(fig_reorder_cat, height=380, x_tickformat=",.0f"),
+            use_container_width=True,
+        )
 
     cat_policy = (
         inv_opt.groupby("Product_Category")[["EOQ", "Safety_Stock"]]
@@ -1337,18 +1442,20 @@ elif selected_page == "Inventory Management":
         go.Bar(
             y=cat_policy["Product_Category"],
             x=cat_policy["EOQ"],
-            name="Total EOQ",
+            name="Economic Order Quantity (EOQ)",
             orientation="h",
             marker_color=THEME["navy"],
+            hovertemplate="%{y}: %{x:,.0f} units<extra>EOQ</extra>",
         )
     )
     fig_eoq_ss.add_trace(
         go.Bar(
             y=cat_policy["Product_Category"],
             x=cat_policy["Safety_Stock"],
-            name="Total Safety Stock",
+            name="Safety Stock",
             orientation="h",
-            marker_color=THEME["teal"],
+            marker_color=THEME["teal_light"],
+            hovertemplate="%{y}: %{x:,.0f} units<extra>Safety Stock</extra>",
         )
     )
     fig_eoq_ss.update_layout(
@@ -1357,7 +1464,10 @@ elif selected_page == "Inventory Management":
         xaxis_title="Units",
         yaxis_title="",
     )
-    st.plotly_chart(style_plotly_fig(fig_eoq_ss, height=400), use_container_width=True)
+    st.plotly_chart(
+        style_plotly_fig(fig_eoq_ss, height=400, x_tickformat=",.0f"),
+        use_container_width=True,
+    )
 
     st.markdown("#### SKU-Level Inventory Optimization Schedule")
     tf1, tf2 = st.columns([1.3, 1.7])
@@ -1518,21 +1628,21 @@ elif selected_page == "Transportation":
             "Estimated Savings",
             f"${summary['savings']:,.2f}",
             f"↗ {summary['savings_pct']:.1f}% cost reduction",
-            tone="green",
+            tone="teal",
         )
     with t3:
         render_kpi_card(
             "Units Shipped",
             f"{summary['total_demand_units']:,.0f}",
             f"Supply capacity: {summary['total_supply_capacity']:,.0f}",
-            tone="teal",
+            tone="muted",
         )
     with t4:
         render_kpi_card(
             "Active Routes",
             f"{summary['active_routes']}",
             f"Solver status: {summary['solver_status']}",
-            tone="green",
+            tone="green" if summary["solver_status"] == "Optimal" else "amber",
         )
 
     tr_left, tr_right = st.columns(2)
@@ -1554,19 +1664,21 @@ elif selected_page == "Transportation":
         fig_sup.add_trace(
             go.Bar(
                 y=sup_comp_df["Supplier"],
-                x=sup_comp_df["Available Capacity"],
-                name="Available Capacity",
+                x=sup_comp_df["Allocated Units"],
+                name="Optimal Units Shipped",
                 orientation="h",
-                marker_color=THEME["slate_mid"],
+                marker_color=THEME["navy"],
+                hovertemplate="%{y}: %{x:,.0f} units<extra>Shipped</extra>",
             )
         )
         fig_sup.add_trace(
             go.Bar(
                 y=sup_comp_df["Supplier"],
-                x=sup_comp_df["Allocated Units"],
-                name="Optimal Units Shipped",
+                x=sup_comp_df["Available Capacity"],
+                name="Available Capacity",
                 orientation="h",
-                marker_color=THEME["navy"],
+                marker_color=THEME["teal_light"],
+                hovertemplate="%{y}: %{x:,.0f} units<extra>Capacity</extra>",
             )
         )
         fig_sup.update_layout(
@@ -1575,7 +1687,10 @@ elif selected_page == "Transportation":
             xaxis_title="Units",
             yaxis_title="",
         )
-        st.plotly_chart(style_plotly_fig(fig_sup, height=380), use_container_width=True)
+        st.plotly_chart(
+            style_plotly_fig(fig_sup, height=380, x_tickformat=",.0f"),
+            use_container_width=True,
+        )
 
     with tr_right:
         store_cost_df = (
@@ -1594,7 +1709,11 @@ elif selected_page == "Transportation":
             color_discrete_sequence=[THEME["teal"]],
             labels={"Total_Route_Cost": "Total Route Cost ($)", "Store": ""},
         )
-        st.plotly_chart(style_plotly_fig(fig_store_cost, height=380), use_container_width=True)
+        fig_store_cost.update_traces(hovertemplate="%{y}: $%{x:,.2f}<extra></extra>")
+        st.plotly_chart(
+            style_plotly_fig(fig_store_cost, height=380, x_tickformat="$,.0f"),
+            use_container_width=True,
+        )
 
     allocation_matrix = transport_df.pivot_table(
         index="Supplier",
@@ -1606,7 +1725,7 @@ elif selected_page == "Transportation":
         allocation_matrix,
         labels=dict(x="Destination Store", y="Supplier", color="Units Shipped"),
         title="LP Optimal Route Allocation Matrix (Supplier × Store)",
-        color_continuous_scale=["#F4F7F8", "#9EC8C6", "#1D7370", "#142B3B"],
+        color_continuous_scale=["#F4F7F8", "#B8D8D6", "#1D7370", "#142B3B"],
         aspect="auto",
     )
     st.plotly_chart(
@@ -1925,7 +2044,7 @@ elif selected_page == "Reports & Insights":
             "Net Revenue",
             format_compact_currency(kpis["total_net_revenue"]),
             f"↗ {kpis['profit_margin_pct']:.2f}% gross margin",
-            tone="green",
+            tone="teal",
         )
     with r2:
         render_kpi_card(
@@ -1946,7 +2065,7 @@ elif selected_page == "Reports & Insights":
             "Optimal Freight Cost",
             f"${transport_summary['optimal_cost']:,.2f}",
             f"↗ {transport_summary['savings_pct']:.1f}% savings vs. baseline",
-            tone="green",
+            tone="teal",
         )
 
     st.markdown("#### Structured Operational Recommendations")
@@ -1961,7 +2080,7 @@ elif selected_page == "Reports & Insights":
             f'(<strong>{kpis["profit_margin_pct"]:.2f}%</strong> margin) across '
             f'<strong>{kpis["total_units_sold"]:,.0f}</strong> units sold. '
             f'<strong>{top_store}</strong> leads store revenue and <strong>{top_category}</strong> '
-            f'leads category sales, with a <strong>{kpis["return_rate_pct"]:.2f}%</strong> return rate.</p>'
+            f'leads category sales, with a <strong>{kpis["return_rate_pct"]:.2f}%</strong> return transaction rate.</p>'
             "</div>"
             '<div class="insight-card insight-card-warning">'
             '<p class="insight-title">03. Inventory Replenishment &amp; Working Capital</p>'
@@ -2002,6 +2121,7 @@ elif selected_page == "Reports & Insights":
             {"Module": "Sales Analysis", "Key Metric": "Gross Profit (Profit Margin)", "Result": f"${kpis['total_gross_profit']:,.2f} ({kpis['profit_margin_pct']:.2f}%)"},
             {"Module": "Sales Analysis", "Key Metric": "Total Units Sold", "Result": f"{kpis['total_units_sold']:,.0f} units"},
             {"Module": "Sales Analysis", "Key Metric": "Return Transaction Rate", "Result": f"{kpis['return_rate_pct']:.2f}%"},
+            {"Module": "Sales Analysis", "Key Metric": "Active Stock Value", "Result": f"${kpis['active_stock_value']:,.2f}"},
             {"Module": "Demand Forecasting", "Key Metric": f"Selected Model ({active_model})", "Result": f"{active_model_row['RMSE']:.2f} RMSE / {active_model_row['MAPE (%)']:.2f}% MAPE"},
             {"Module": "Demand Forecasting", "Key Metric": f"{forecast_horizon}-Day Projected Demand", "Result": f"{total_forecast_units:,.0f} units"},
             {"Module": "Inventory Management", "Key Metric": "Active Products Analyzed", "Result": f"{total_skus:,} SKUs ({understocked_skus:,} Understocked)"},
