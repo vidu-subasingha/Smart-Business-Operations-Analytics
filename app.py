@@ -38,7 +38,7 @@ from src.transportation_optimization import (
 )
 
 # ---------------------------------------------------------------------------
-# STAGE 1: MODERN ENTERPRISE COLOR & TYPOGRAPHY SYSTEM
+# PAGE CONFIGURATION & MODERN ENTERPRISE THEME TOKENS
 # ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="Smart Business Operations",
@@ -65,334 +65,285 @@ THEME = {
 }
 
 st.markdown(
-    f"""
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    f"""<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-        /* Base Canvas & Inter Typography */
-        html, body, [class*="css"], .stMarkdown, p, li, label, input, select, textarea {{
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-            color: {THEME["text"]};
-        }}
-
-        body, p, .stMarkdown p {{
-            font-size: 14.5px;
-            font-weight: 400;
-            line-height: 1.55;
-        }}
-
-        .stApp {{
-            background-color: {THEME["bg"]};
-        }}
-
-        .block-container {{
-            padding-top: 1.4rem;
-            padding-bottom: 2.5rem;
-            max-width: 1400px;
-        }}
-
-        /* Typography Hierarchy */
-        .app-main-title {{
-            font-size: 30px;
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            color: {THEME["navy"]};
-            margin: 0;
-        }}
-
-        .section-eyebrow {{
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: {THEME["teal"]};
-            margin-bottom: 4px;
-        }}
-
-        .section-heading {{
-            font-size: 21px;
-            font-weight: 600;
-            line-height: 1.3;
-            letter-spacing: -0.015em;
-            color: {THEME["navy"]};
-            margin: 0;
-        }}
-
-        .section-subtext {{
-            font-size: 14px;
-            font-weight: 400;
-            color: {THEME["muted"]};
-            margin: 3px 0 0 0;
-        }}
-
-        h4 {{
-            font-size: 16px !important;
-            font-weight: 600 !important;
-            color: {THEME["navy"]} !important;
-            margin-top: 0.4rem !important;
-            margin-bottom: 0.6rem !important;
-        }}
-
-        /* Stage 2: Application Header Card */
-        .enterprise-header {{
-            background-color: {THEME["card"]};
-            border: 1px solid {THEME["border"]};
-            border-radius: 10px;
-            padding: 20px 24px;
-            margin-bottom: 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }}
-
-        .header-brand-group {{
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }}
-
-        .header-subtitle {{
-            font-size: 14px;
-            color: {THEME["muted"]};
-            margin: 4px 0 0 0;
-        }}
-
-        .header-meta-group {{
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }}
-
-        .status-pill-online {{
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background-color: {THEME["green_bg"]};
-            color: {THEME["green"]};
-            font-size: 12.5px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 999px;
-        }}
-
-        .status-dot-green {{
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background-color: {THEME["green"]};
-            display: inline-block;
-        }}
-
-        .source-pill {{
-            display: inline-flex;
-            align-items: center;
-            background-color: {THEME["bg"]};
-            border: 1px solid {THEME["border"]};
-            color: {THEME["text"]};
-            font-size: 12.5px;
-            font-weight: 500;
-            padding: 5px 12px;
-            border-radius: 999px;
-        }}
-
-        /* Stage 3: Enterprise KPI Cards */
-        .kpi-card {{
-            background-color: {THEME["card"]};
-            border: 1px solid {THEME["border"]};
-            border-radius: 10px;
-            padding: 18px 20px;
-            margin-bottom: 0.75rem;
-            min-height: 124px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }}
-
-        .kpi-label {{
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: {THEME["muted"]};
-            margin: 0;
-        }}
-
-        .kpi-value {{
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.2;
-            font-variant-numeric: tabular-nums;
-            color: {THEME["navy"]};
-            margin: 6px 0;
-        }}
-
-        .kpi-footer {{
-            font-size: 13px;
-            font-weight: 500;
-            margin: 0;
-        }}
-
-        .kpi-tone-teal {{ color: {THEME["teal"]}; }}
-        .kpi-tone-green {{ color: {THEME["green"]}; }}
-        .kpi-tone-red {{ color: {THEME["red"]}; }}
-        .kpi-tone-muted {{ color: {THEME["muted"]}; }}
-
-        /* Uniform Card Geometry for Charts, Expanders & Tables */
-        div[data-testid="stPlotlyChart"],
-        div[data-testid="stExpander"],
-        div[data-testid="stDataFrame"] {{
-            background-color: {THEME["card"]};
-            border: 1px solid {THEME["border"]};
-            border-radius: 10px;
-        }}
-
-        div[data-testid="stPlotlyChart"] {{
-            padding: 12px 14px 6px 14px;
-            margin-bottom: 0.5rem;
-        }}
-
-        /* Stage 2: Compact & Organized Sidebar */
-        section[data-testid="stSidebar"] {{
-            background-color: {THEME["card"]};
-            border-right: 1px solid {THEME["border"]};
-        }}
-
-        .sidebar-brand-card {{
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 6px 4px 12px 4px;
-            border-bottom: 1px solid {THEME["border"]};
-            margin-bottom: 12px;
-        }}
-
-        .sidebar-brand-name {{
-            font-size: 15px;
-            font-weight: 700;
-            color: {THEME["navy"]};
-            line-height: 1.25;
-            margin: 0;
-        }}
-
-        .sidebar-brand-role {{
-            font-size: 12px;
-            font-weight: 400;
-            color: {THEME["muted"]};
-            margin: 2px 0 0 0;
-        }}
-
-        .sidebar-nav-heading {{
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: {THEME["muted"]};
-            margin: 4px 0 6px 4px;
-        }}
-
-        section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
-            font-size: 14px !important;
-            font-weight: 500 !important;
-            color: {THEME["text"]} !important;
-        }}
-
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
-            padding: 8px 10px;
-            border-radius: 8px;
-            margin-bottom: 2px;
-        }}
-
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
-            background-color: {THEME["teal_soft"]};
-        }}
-
-        .sidebar-meta-card {{
-            background-color: {THEME["bg"]};
-            border: 1px solid {THEME["border"]};
-            border-radius: 10px;
-            padding: 12px 14px;
-            font-size: 12.5px;
-            line-height: 1.65;
-            color: {THEME["muted"]};
-        }}
-
-        /* Structured Insight & Download Cards */
-        .insight-card {{
-            background-color: {THEME["card"]};
-            border: 1px solid {THEME["border"]};
-            border-left: 3px solid {THEME["teal"]};
-            border-radius: 10px;
-            padding: 16px 18px;
-            margin-bottom: 0.75rem;
-        }}
-        .insight-card-positive {{ border-left-color: {THEME["green"]}; }}
-        .insight-card-warning {{ border-left-color: {THEME["red"]}; }}
-
-        .insight-title {{
-            font-size: 14.5px;
-            font-weight: 600;
-            color: {THEME["navy"]};
-            margin: 0 0 6px 0;
-        }}
-
-        .insight-body {{
-            font-size: 13.5px;
-            color: {THEME["text"]};
-            line-height: 1.55;
-            margin: 0;
-        }}
-
-        /* Consistent Buttons */
-        .stButton > button[kind="primary"],
-        .stDownloadButton > button[kind="primary"] {{
-            background-color: {THEME["navy"]} !important;
-            border-color: {THEME["navy"]} !important;
-            color: #FFFFFF !important;
-            font-size: 14px !important;
-            font-weight: 500 !important;
-            border-radius: 8px !important;
-        }}
-
-        .stButton > button[kind="primary"]:hover,
-        .stDownloadButton > button[kind="primary"]:hover {{
-            background-color: {THEME["teal"]} !important;
-            border-color: {THEME["teal"]} !important;
-        }}
-
-        .stButton > button,
-        .stDownloadButton > button {{
-            border-radius: 8px !important;
-            font-size: 13.5px !important;
-            font-weight: 500 !important;
-        }}
-
-        /* Responsive Mobile Adjustments */
-        @media (max-width: 768px) {{
-            .block-container {{
-                padding-left: 0.9rem;
-                padding-right: 0.9rem;
-                padding-top: 0.9rem;
-            }}
-            .app-main-title {{
-                font-size: 24px;
-            }}
-            .enterprise-header {{
-                padding: 16px 18px;
-            }}
-            .kpi-value {{
-                font-size: 24px;
-            }}
-            .kpi-card {{
-                min-height: 108px;
-                padding: 14px 16px;
-            }}
-        }}
-    </style>
-    """,
+html, body, [class*="css"], .stMarkdown, p, li, label, input, select, textarea {{
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    color: {THEME["text"]};
+}}
+body, p, .stMarkdown p {{
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.55;
+}}
+.stApp {{
+    background-color: {THEME["bg"]};
+}}
+.block-container {{
+    padding-top: 1.4rem;
+    padding-bottom: 2.5rem;
+    max-width: 1400px;
+}}
+.app-main-title {{
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: {THEME["navy"]};
+    margin: 0;
+}}
+.section-eyebrow {{
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {THEME["teal"]};
+    margin-bottom: 4px;
+}}
+.section-heading {{
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: {THEME["navy"]};
+    margin: 0;
+}}
+.section-subtext {{
+    font-size: 14px;
+    font-weight: 400;
+    color: {THEME["muted"]};
+    margin: 3px 0 0 0;
+}}
+h4 {{
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: {THEME["navy"]} !important;
+    margin-top: 0.4rem !important;
+    margin-bottom: 0.6rem !important;
+}}
+.enterprise-header {{
+    background-color: {THEME["card"]};
+    border: 1px solid {THEME["border"]};
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}}
+.header-brand-group {{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}}
+.header-subtitle {{
+    font-size: 14px;
+    color: {THEME["muted"]};
+    margin: 4px 0 0 0;
+}}
+.header-meta-group {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}}
+.status-pill-online {{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: {THEME["green_bg"]};
+    color: {THEME["green"]};
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+}}
+.status-dot-green {{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: {THEME["green"]};
+    display: inline-block;
+}}
+.source-pill {{
+    display: inline-flex;
+    align-items: center;
+    background-color: {THEME["bg"]};
+    border: 1px solid {THEME["border"]};
+    color: {THEME["text"]};
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+}}
+.kpi-card {{
+    background-color: {THEME["card"]};
+    border: 1px solid {THEME["border"]};
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 0.75rem;
+    min-height: 124px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}}
+.kpi-label {{
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: {THEME["muted"]};
+    margin: 0;
+}}
+.kpi-value {{
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: {THEME["navy"]};
+    margin: 6px 0;
+}}
+.kpi-footer {{
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+}}
+.kpi-tone-teal {{ color: {THEME["teal"]}; }}
+.kpi-tone-green {{ color: {THEME["green"]}; }}
+.kpi-tone-red {{ color: {THEME["red"]}; }}
+.kpi-tone-muted {{ color: {THEME["muted"]}; }}
+div[data-testid="stPlotlyChart"],
+div[data-testid="stExpander"],
+div[data-testid="stDataFrame"] {{
+    background-color: {THEME["card"]};
+    border: 1px solid {THEME["border"]};
+    border-radius: 10px;
+}}
+div[data-testid="stPlotlyChart"] {{
+    padding: 12px 14px 6px 14px;
+    margin-bottom: 0.5rem;
+}}
+section[data-testid="stSidebar"] {{
+    background-color: {THEME["card"]};
+    border-right: 1px solid {THEME["border"]};
+}}
+.sidebar-brand-card {{
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 6px 4px 12px 4px;
+    border-bottom: 1px solid {THEME["border"]};
+    margin-bottom: 12px;
+}}
+.sidebar-brand-name {{
+    font-size: 15px;
+    font-weight: 700;
+    color: {THEME["navy"]};
+    line-height: 1.25;
+    margin: 0;
+}}
+.sidebar-brand-role {{
+    font-size: 12px;
+    font-weight: 400;
+    color: {THEME["muted"]};
+    margin: 2px 0 0 0;
+}}
+.sidebar-nav-heading {{
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {THEME["muted"]};
+    margin: 4px 0 6px 4px;
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] label p {{
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: {THEME["text"]} !important;
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 2px;
+}}
+section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
+    background-color: {THEME["teal_soft"]};
+}}
+.sidebar-meta-card {{
+    background-color: {THEME["bg"]};
+    border: 1px solid {THEME["border"]};
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: {THEME["muted"]};
+}}
+.insight-card {{
+    background-color: {THEME["card"]};
+    border: 1px solid {THEME["border"]};
+    border-left: 3px solid {THEME["teal"]};
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 0.75rem;
+}}
+.insight-card-positive {{ border-left-color: {THEME["green"]}; }}
+.insight-card-warning {{ border-left-color: {THEME["red"]}; }}
+.insight-title {{
+    font-size: 14.5px;
+    font-weight: 600;
+    color: {THEME["navy"]};
+    margin: 0 0 6px 0;
+}}
+.insight-body {{
+    font-size: 13.5px;
+    color: {THEME["text"]};
+    line-height: 1.55;
+    margin: 0;
+}}
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {{
+    background-color: {THEME["navy"]} !important;
+    border-color: {THEME["navy"]} !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+}}
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button[kind="primary"]:hover {{
+    background-color: {THEME["teal"]} !important;
+    border-color: {THEME["teal"]} !important;
+}}
+.stButton > button,
+.stDownloadButton > button {{
+    border-radius: 8px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}}
+@media (max-width: 768px) {{
+    .block-container {{
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+        padding-top: 0.9rem;
+    }}
+    .app-main-title {{
+        font-size: 24px;
+    }}
+    .enterprise-header {{
+        padding: 16px 18px;
+    }}
+    .kpi-value {{
+        font-size: 24px;
+    }}
+    .kpi-card {{
+        min-height: 108px;
+        padding: 14px 16px;
+    }}
+}}
+</style>""",
     unsafe_allow_html=True,
 )
 
@@ -402,26 +353,24 @@ st.markdown(
 # ---------------------------------------------------------------------------
 def get_brand_mark_svg(size: int = 36) -> str:
     """Return a minimal geometric SVG brand mark in Navy and Teal."""
-    return f"""
-    <svg width="{size}" height="{size}" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="36" height="36" rx="8" fill="#142B3B"/>
-        <rect x="8" y="19" width="4.5" height="9" rx="1.5" fill="#8FA6B2"/>
-        <rect x="15.75" y="14" width="4.5" height="14" rx="1.5" fill="#1D7370"/>
-        <rect x="23.5" y="9" width="4.5" height="19" rx="1.5" fill="#FFFFFF"/>
-    </svg>
-    """
+    return (
+        f'<svg width="{size}" height="{size}" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="36" height="36" rx="8" fill="#142B3B"/>'
+        '<rect x="8" y="19" width="4.5" height="9" rx="1.5" fill="#8FA6B2"/>'
+        '<rect x="15.75" y="14" width="4.5" height="14" rx="1.5" fill="#1D7370"/>'
+        '<rect x="23.5" y="9" width="4.5" height="19" rx="1.5" fill="#FFFFFF"/>'
+        "</svg>"
+    )
 
 
 def render_section_header(eyebrow: str, title: str, subtitle: str) -> None:
     """Render a standardized enterprise section header."""
     st.markdown(
-        f"""
-        <div style="margin: 0.15rem 0 1rem 0;">
-            <div class="section-eyebrow">{eyebrow}</div>
-            <h2 class="section-heading">{title}</h2>
-            <p class="section-subtext">{subtitle}</p>
-        </div>
-        """,
+        f'<div style="margin: 0.15rem 0 1rem 0;">'
+        f'<div class="section-eyebrow">{eyebrow}</div>'
+        f'<h2 class="section-heading">{title}</h2>'
+        f'<p class="section-subtext">{subtitle}</p>'
+        "</div>",
         unsafe_allow_html=True,
     )
 
@@ -430,13 +379,11 @@ def render_kpi_card(label: str, value: str, subtext: str, tone: str = "teal") ->
     """Render a consistent white KPI card with tabular numerals and semantic subtext."""
     tone_class = f"kpi-tone-{tone}"
     st.markdown(
-        f"""
-        <div class="kpi-card">
-            <p class="kpi-label">{label}</p>
-            <div class="kpi-value">{value}</div>
-            <p class="kpi-footer {tone_class}">{subtext}</p>
-        </div>
-        """,
+        f'<div class="kpi-card">'
+        f'<p class="kpi-label">{label}</p>'
+        f'<div class="kpi-value">{value}</div>'
+        f'<p class="kpi-footer {tone_class}">{subtext}</p>'
+        "</div>",
         unsafe_allow_html=True,
     )
 
@@ -771,19 +718,13 @@ def validate_and_process_uploaded_data(
 
 
 # ---------------------------------------------------------------------------
-# STAGE 2: SIDEBAR & APPLICATION HEADER
+# SIDEBAR & APPLICATION HEADER
 # ---------------------------------------------------------------------------
 st.sidebar.markdown(
-    f"""
-    <div class="sidebar-brand-card">
-        {get_brand_mark_svg(34)}
-        <div>
-            <p class="sidebar-brand-name">Smart Operations</p>
-            <p class="sidebar-brand-role">Enterprise Analytics Suite</p>
-        </div>
-    </div>
-    <div class="sidebar-nav-heading">Analytics Modules</div>
-    """,
+    f'<div class="sidebar-brand-card">{get_brand_mark_svg(34)}'
+    '<div><p class="sidebar-brand-name">Smart Operations</p>'
+    '<p class="sidebar-brand-role">Enterprise Analytics Suite</p></div></div>'
+    '<div class="sidebar-nav-heading">Analytics Modules</div>',
     unsafe_allow_html=True,
 )
 
@@ -803,34 +744,22 @@ active_source_label = (
     "Custom CSV Dataset" if "custom_datasets" in st.session_state else "Retail Benchmark Dataset"
 )
 st.sidebar.markdown(
-    f"""
-    <div class="sidebar-meta-card">
-        <div><strong style="color:{THEME['navy']};">Data Source:</strong> {active_source_label}</div>
-        <div><strong style="color:{THEME['navy']};">ML Engine:</strong> Scikit-learn</div>
-        <div><strong style="color:{THEME['navy']};">OR Solver:</strong> PuLP / HiGHS</div>
-    </div>
-    """,
+    f'<div class="sidebar-meta-card">'
+    f'<div><strong style="color:{THEME["navy"]};">Data Source:</strong> {active_source_label}</div>'
+    f'<div><strong style="color:{THEME["navy"]};">ML Engine:</strong> Scikit-learn</div>'
+    f'<div><strong style="color:{THEME["navy"]};">OR Solver:</strong> PuLP / HiGHS</div>'
+    "</div>",
     unsafe_allow_html=True,
 )
 
 st.markdown(
-    f"""
-    <div class="enterprise-header">
-        <div class="header-brand-group">
-            {get_brand_mark_svg(40)}
-            <div>
-                <h1 class="app-main-title">Smart Business Operations</h1>
-                <p class="header-subtitle">
-                    Retail Commercial Intelligence, Machine Learning Forecasting &amp; Supply Chain Optimization
-                </p>
-            </div>
-        </div>
-        <div class="header-meta-group">
-            <span class="source-pill">{active_source_label}</span>
-            <span class="status-pill-online"><span class="status-dot-green"></span>System online</span>
-        </div>
-    </div>
-    """,
+    f'<div class="enterprise-header">'
+    f'<div class="header-brand-group">{get_brand_mark_svg(40)}'
+    '<div><h1 class="app-main-title">Smart Business Operations</h1>'
+    '<p class="header-subtitle">Retail Commercial Intelligence, Machine Learning Forecasting &amp; Supply Chain Optimization</p></div></div>'
+    f'<div class="header-meta-group"><span class="source-pill">{active_source_label}</span>'
+    '<span class="status-pill-online"><span class="status-dot-green"></span>System online</span></div>'
+    "</div>",
     unsafe_allow_html=True,
 )
 
@@ -918,7 +847,6 @@ if selected_page == "Executive Dashboard":
 
     kpis = compute_executive_kpis(sales_filtered, returns_filtered, inv_filtered)
 
-    # Primary 4 KPI Cards (matching executive layout) + Active Stock Value
     k1, k2, k3, k4 = st.columns(4)
     with k1:
         render_kpi_card(
@@ -950,7 +878,6 @@ if selected_page == "Executive Dashboard":
             tone=return_tone,
         )
 
-    # Monthly Revenue & Gross Profit Trend
     monthly_df = get_monthly_trend(sales_filtered)
     fig_monthly = go.Figure()
     fig_monthly.add_trace(
@@ -983,7 +910,6 @@ if selected_page == "Executive Dashboard":
     )
     st.plotly_chart(style_plotly_fig(fig_monthly, height=370), use_container_width=True)
 
-    # Category & Sales Type Row
     c_left, c_right = st.columns([1.3, 1])
 
     with c_left:
@@ -1032,7 +958,6 @@ if selected_page == "Executive Dashboard":
             use_container_width=True,
         )
 
-    # Store & Day-of-Week Row
     s_left, s_right = st.columns(2)
 
     with s_left:
@@ -2029,56 +1954,44 @@ elif selected_page == "Reports & Insights":
 
     with in_col1:
         st.markdown(
-            f"""
-            <div class="insight-card insight-card-positive">
-                <p class="insight-title">01. Commercial &amp; Margin Performance</p>
-                <p class="insight-body">
-                    Net revenue reached <strong>${kpis['total_net_revenue']:,.2f}</strong> with
-                    <strong>${kpis['total_gross_profit']:,.2f}</strong> gross profit
-                    (<strong>{kpis['profit_margin_pct']:.2f}%</strong> margin) across
-                    <strong>{kpis['total_units_sold']:,.0f}</strong> units sold.
-                    <strong>{top_store}</strong> leads store revenue and <strong>{top_category}</strong>
-                    leads category sales, with a <strong>{kpis['return_rate_pct']:.2f}%</strong> return rate.
-                </p>
-            </div>
-            <div class="insight-card insight-card-warning">
-                <p class="insight-title">03. Inventory Replenishment &amp; Working Capital</p>
-                <p class="insight-body">
-                    <strong>{understocked_skus:,} SKUs</strong> are currently below their Reorder Point and require
-                    <strong>{total_reorder_units:,.0f} replenishment units</strong> (led by
-                    <strong>{top_reorder_cat}</strong>). Reviewing the <strong>{overstocked_skus:,} overstocked SKUs</strong>
-                    can further reduce the <strong>${est_holding_cost:,.2f}</strong> estimated annual holding cost.
-                </p>
-            </div>
-            """,
+            f'<div class="insight-card insight-card-positive">'
+            '<p class="insight-title">01. Commercial &amp; Margin Performance</p>'
+            f'<p class="insight-body">Net revenue reached <strong>${kpis["total_net_revenue"]:,.2f}</strong> with '
+            f'<strong>${kpis["total_gross_profit"]:,.2f}</strong> gross profit '
+            f'(<strong>{kpis["profit_margin_pct"]:.2f}%</strong> margin) across '
+            f'<strong>{kpis["total_units_sold"]:,.0f}</strong> units sold. '
+            f'<strong>{top_store}</strong> leads store revenue and <strong>{top_category}</strong> '
+            f'leads category sales, with a <strong>{kpis["return_rate_pct"]:.2f}%</strong> return rate.</p>'
+            "</div>"
+            '<div class="insight-card insight-card-warning">'
+            '<p class="insight-title">03. Inventory Replenishment &amp; Working Capital</p>'
+            f'<p class="insight-body"><strong>{understocked_skus:,} SKUs</strong> are currently below their Reorder Point and require '
+            f'<strong>{total_reorder_units:,.0f} replenishment units</strong> (led by '
+            f'<strong>{top_reorder_cat}</strong>). Reviewing the <strong>{overstocked_skus:,} overstocked SKUs</strong> '
+            f'can further reduce the <strong>${est_holding_cost:,.2f}</strong> estimated annual holding cost.</p>'
+            "</div>",
             unsafe_allow_html=True,
         )
 
     with in_col2:
         st.markdown(
-            f"""
-            <div class="insight-card">
-                <p class="insight-title">02. Demand Forecasting Outlook</p>
-                <p class="insight-body">
-                    <strong>{active_model}</strong> achieved <strong>{active_model_row['RMSE']:.2f} RMSE</strong> and
-                    <strong>{active_model_row['MAPE (%)']:.2f}% MAPE</strong> on the chronological holdout.
-                    Over the next <strong>{forecast_horizon} days</strong>, demand is projected at
-                    <strong>{total_forecast_units:,.0f} units</strong>, peaking on
-                    <strong>{peak_forecast_date}</strong> (<strong>{peak_forecast_row['Forecasted_Qty']:,.1f} units</strong>).
-                </p>
-            </div>
-            <div class="insight-card insight-card-positive">
-                <p class="insight-title">04. Supply Chain &amp; LP Transportation Plan</p>
-                <p class="insight-body">
-                    The HiGHS solver allocated all <strong>{transport_summary['total_demand_units']:,.0f} replenishment units</strong>
-                    across <strong>{transport_summary['active_routes']} optimal routes</strong> for
-                    <strong>${transport_summary['optimal_cost']:,.2f}</strong>—saving
-                    <strong>${transport_summary['savings']:,.2f} ({transport_summary['savings_pct']:.1f}%)</strong> vs. baseline.
-                    <strong>{top_supplier}</strong> handles the largest volume, while <strong>{top_cost_store}</strong>
-                    has the highest inbound route cost.
-                </p>
-            </div>
-            """,
+            f'<div class="insight-card">'
+            '<p class="insight-title">02. Demand Forecasting Outlook</p>'
+            f'<p class="insight-body"><strong>{active_model}</strong> achieved <strong>{active_model_row["RMSE"]:.2f} RMSE</strong> and '
+            f'<strong>{active_model_row["MAPE (%)"]:.2f}% MAPE</strong> on the chronological holdout. '
+            f'Over the next <strong>{forecast_horizon} days</strong>, demand is projected at '
+            f'<strong>{total_forecast_units:,.0f} units</strong>, peaking on '
+            f'<strong>{peak_forecast_date}</strong> (<strong>{peak_forecast_row["Forecasted_Qty"]:,.1f} units</strong>).</p>'
+            "</div>"
+            '<div class="insight-card insight-card-positive">'
+            '<p class="insight-title">04. Supply Chain &amp; LP Transportation Plan</p>'
+            f'<p class="insight-body">The HiGHS solver allocated all <strong>{transport_summary["total_demand_units"]:,.0f} replenishment units</strong> '
+            f'across <strong>{transport_summary["active_routes"]} optimal routes</strong> for '
+            f'<strong>${transport_summary["optimal_cost"]:,.2f}</strong>—saving '
+            f'<strong>${transport_summary["savings"]:,.2f} ({transport_summary["savings_pct"]:.1f}%)</strong> vs. baseline. '
+            f'<strong>{top_supplier}</strong> handles the largest volume, while <strong>{top_cost_store}</strong> '
+            "has the highest inbound route cost.</p>"
+            "</div>",
             unsafe_allow_html=True,
         )
 
